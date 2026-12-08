@@ -8,7 +8,11 @@ import feedsSharing01Img from '@/assets/feeds-sharing-01.png';
 import feedsSharing02Img from '@/assets/feeds-sharing-02.png';
 import { Aside } from '@astrojs/starlight/components';
 
-一门课往往只需要一个人订阅，其他同学就能受益。共享是**可选**的，默认关闭。
+一门课往往只需要一个人订阅，其他同学就能受益。
+
+<Aside type="caution" title="默认开启">
+添加订阅时，「分享给同课同学」**默认是勾选的**。不想分享，保存前取消勾选，或之后随时关掉。
+</Aside>
 
 ## 共享了什么
 
@@ -24,9 +28,9 @@ import { Aside } from '@astrojs/starlight/components';
 共享有两个独立的开关：
 
 1. **共享给同课同学** —— 是否共享通知内容
-2. **向好友显示我的名字** —— 共享内容的来源是否署你的名字
+2. **让好友看到是我分享的** —— 默认关闭
 
-第二个开关只在第一个开启时才有意义。关掉它，同学能看到通知但不知道是谁提供的。
+第二个开关只在第一个开启时才有意义。关着的时候，同学看到的是“一位同学”和你所在的班。
 
 <Shot
   id="feeds-sharing-01"

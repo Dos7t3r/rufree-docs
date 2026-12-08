@@ -8,8 +8,11 @@ import feedsSharing01Img from '@/assets/en/feeds-sharing-01.png';
 import feedsSharing02Img from '@/assets/en/feeds-sharing-02.png';
 import { Aside } from '@astrojs/starlight/components';
 
-Usually one person per course needs to subscribe for everyone to benefit. Sharing is
-**optional and off by default**.
+Usually one person per course needs to subscribe for everyone to benefit.
+
+<Aside type="caution" title="On by default">
+When you add a feed, **Share with classmates is already ticked**. Untick it before saving, or turn it off at any time.
+</Aside>
 
 ## What gets shared
 
@@ -26,10 +29,9 @@ your feed address, and nobody gets into your Quercus.
 There are two independent switches:
 
 1. **Share with classmates** — whether the content is shared at all
-2. **Show my name to friends** — whether the shared content is attributed to you
+2. **Let friends see it is from me** — off by default
 
-The second only means anything when the first is on. Turn it off and classmates see
-the posts without knowing who supplied them.
+The second only means anything when the first is on. While off, classmates see "a classmate" and your section.
 
 <Shot
   id="feeds-sharing-01"
