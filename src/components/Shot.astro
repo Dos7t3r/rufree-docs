@@ -28,7 +28,7 @@ const { id, caption, alt, src } = Astro.props;
 <figure class="shot">
   {
     src ? (
-      <Image src={src} alt={alt} class="shot-img" loading="lazy" />
+      <Image src={src} width={Math.round(src.width / 2)} alt={alt} class="shot-img" loading="lazy" />
     ) : (
       <div class="shot-missing" role="img" aria-label={`Screenshot pending: ${caption}`}>
         <span class="shot-missing-tag">截图待补 · screenshot pending</span>

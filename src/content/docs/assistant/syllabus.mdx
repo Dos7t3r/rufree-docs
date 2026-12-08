@@ -4,6 +4,7 @@ description: 支持的文件格式与大小、上传前提，以及 syllabus 的
 ---
 
 import Shot from '@/components/Shot.astro';
+import assistantSyllabus02Img from '@/assets/assistant-syllabus-02.png';
 import assistantSyllabus01Img from '@/assets/assistant-syllabus-01.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
 
@@ -52,6 +53,7 @@ Assistant **不会直接修改你的日历**。所有条目都要你逐条确认
 
    <Shot
      id="assistant-syllabus-02"
+  src={assistantSyllabus02Img}
      caption="syllabus 的分析状态"
      alt="RUFREE 显示 syllabus 文件的分析进度"
    />
