@@ -35,7 +35,8 @@ export default defineConfig({
         en: { label: "English", lang: "en" },
       },
       favicon: "/favicon.ico",
-      logo: { src: "./src/assets/logo.png", alt: "RUFREE" },
+      logo: { light: "./src/assets/logo-light.png", dark: "./src/assets/logo-dark.png", alt: "RUFREE" },
+      expressiveCode: { styleOverrides: { borderRadius: "14px" } },
       lastUpdated: true,
       // Our own 404 content lives in src/content/docs/404.md and en/404.md.
       disable404Route: true,

@@ -1,4 +1,151 @@
+/* RUFREE Docs · Glacier */
+@font-face { font-family: "Instrument Sans"; src: url("/fonts/instrument-sans-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-2013, U+2015-FFFF; /* CJK dash —— must stay joined */ }
+@font-face { font-family: "Unbounded"; src: url("/fonts/unbounded-latin.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
 :root {
-  --sl-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --sl-font: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --rf-display: "Unbounded", var(--sl-font);
+  --rf-ease: cubic-bezier(.22, 1, .36, 1);
+  /* dark */
+  --sl-color-white: #E9EFFF; --sl-color-gray-1: #D6DFF7; --sl-color-gray-2: #A5B2D1; --sl-color-gray-3: #6E7C9E;
+  --sl-color-gray-4: #35446B; --sl-color-gray-5: #1B2850; --sl-color-gray-6: #0F1832; --sl-color-black: #070C1A;
+  --sl-color-accent-low: #14224a; --sl-color-accent: #3A6BF0; --sl-color-accent-high: #b9ccff;
+  --sl-color-text-accent: #8DAEFF;
+  --sl-color-bg-nav: transparent; --sl-color-bg-sidebar: transparent;
+  --sl-color-hairline: rgba(190, 210, 255, .09); --sl-color-hairline-light: rgba(190, 210, 255, .12); --sl-color-hairline-shade: transparent;
+  --rf-glass: rgba(20, 32, 64, .55); --rf-rim: rgba(170, 196, 255, .16);
+  --rf-shadow: 0 18px 48px -22px rgba(0, 0, 0, .75);
+  --rf-blob-a: rgba(64, 110, 255, .26); --rf-blob-b: rgba(45, 181, 144, .16); --rf-blob-c: rgba(255, 181, 46, .08);
+}
+:root[data-theme="light"] {
+  --sl-color-white: #0D1B3D; --sl-color-gray-1: #1b2a50; --sl-color-gray-2: #46546F; --sl-color-gray-3: #6b7893;
+  --sl-color-gray-4: #a9b5cd; --sl-color-gray-5: #cfd9ee; --sl-color-gray-6: #E3EBF8; --sl-color-gray-7: #E9F0FA; --sl-color-black: #F6F9FE;
+  --sl-color-accent-low: #dbe6ff; --sl-color-accent: #2F66F6; --sl-color-accent-high: #1b3f9e;
+  --sl-color-text-accent: #2457E0;
+  --sl-color-hairline: rgba(47, 102, 246, .10); --sl-color-hairline-light: rgba(47, 102, 246, .13);
+  --rf-glass: rgba(255, 255, 255, .66); --rf-rim: rgba(255, 255, 255, .9);
+  --rf-shadow: 0 1px 1px rgba(31, 55, 110, .04), 0 18px 40px -24px rgba(31, 55, 110, .35);
+  --rf-blob-a: rgba(80, 130, 255, .22); --rf-blob-b: rgba(45, 181, 144, .15); --rf-blob-c: rgba(255, 181, 46, .13);
+}
+
+body { background: var(--sl-color-black); }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(52rem 38rem at 8% -6%, var(--rf-blob-a), transparent 70%),
+    radial-gradient(46rem 36rem at 104% 18%, var(--rf-blob-b), transparent 70%),
+    radial-gradient(40rem 30rem at 40% 112%, var(--rf-blob-c), transparent 70%);
+}
+
+.site-title { font-family: var(--rf-display); font-size: 1.02rem; font-weight: 600; letter-spacing: -.01em; }
+h1, .hero h1 { font-family: var(--rf-display); letter-spacing: -.02em; }
+.content-panel h1 { font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 600; }
+.sl-markdown-content h2 { font-weight: 700; letter-spacing: -.01em; }
+
+/* floating glass header */
+.page > .header, header.header {
+  background: var(--rf-glass); backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid var(--sl-color-hairline); box-shadow: 0 8px 30px -24px rgba(31, 55, 110, .5);
+}
+.content-panel + .content-panel { border-top: 0; }
+.content-panel:first-of-type { padding-bottom: 0; }
+
+/* sidebar */
+.sidebar-content summary .large, .sidebar-content .group-label span { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+.sidebar-content a { border-radius: 12px; padding-block: .38rem; transition: background .25s var(--rf-ease), transform .25s var(--rf-ease); }
+.sidebar-content a:hover:not([aria-current="page"]) { background: color-mix(in srgb, var(--sl-color-accent) 9%, transparent); transform: translateX(2px); }
+.sidebar-content a[aria-current="page"], .sidebar-content a[aria-current="page"]:hover {
+  background: linear-gradient(135deg, #4a7dff, #2457e0); color: #fff; box-shadow: 0 10px 22px -12px rgba(47, 102, 246, .9);
+}
+@media (max-width: 50rem) { :root { --sl-color-bg-sidebar: var(--sl-color-black); } }
+
+/* glass surfaces */
+.card, .pagination-links a, .shot img, .sl-markdown-content table, .starlight-aside {
+  border-radius: 18px;
+}
+.card, .pagination-links a {
+  background: var(--rf-glass); border: 1px solid var(--sl-color-hairline-light);
+  box-shadow: inset 0 1px 0 var(--rf-rim), var(--rf-shadow);
+  transition: transform .45s var(--rf-ease), box-shadow .45s var(--rf-ease);
+}
+.card:hover, .pagination-links a:hover { transform: translateY(-3px); }
+.card .icon { border: 0; border-radius: 12px; background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent); color: var(--sl-color-text-accent); }
+.shot img { border: 1px solid var(--sl-color-hairline-light); box-shadow: var(--rf-shadow); }
+.sl-markdown-content table { display: block; overflow-x: auto; border-collapse: separate; border-spacing: 0; background: var(--rf-glass); border: 1px solid var(--sl-color-hairline-light); }
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) { padding: .65rem 1rem; }
+.starlight-aside { border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 35%, transparent); padding: 1rem 1.15rem; }
+
+/* home hero */
+.hero { padding-block: clamp(3rem, 9vw, 6rem) 2rem; }
+.hero h1 { font-size: clamp(2.1rem, 1.5rem + 1.9vw, 2.9rem); line-height: 1.25; word-break: keep-all; text-wrap: balance; background: linear-gradient(115deg, var(--sl-color-white) 30%, var(--sl-color-accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .actions a { border-radius: 999px; transition: transform .35s var(--rf-ease); }
+.hero .actions a:hover { transform: translateY(-2px); }
+.hero .actions a.primary { background: linear-gradient(135deg, #4a7dff, #2457e0); color: #fff; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(47, 102, 246, .9); }
+site-search button { border-radius: 999px !important; background: var(--rf-glass) !important; }
+
+/* home: wide product shot, whole card is the link */
+.hero-shot { display: block; width: 100%; max-width: 44rem; height: auto; margin-inline: auto; border-radius: 20px; border: 1px solid var(--sl-color-hairline-light); box-shadow: 0 40px 80px -40px rgba(31, 55, 110, .55); }
+:root:not([data-theme="light"]) .hero-shot { filter: brightness(.88); }
+.hero > .hero-html { width: 100%; min-width: 0; }
+/* title first on phones, picture after the buttons */
+@media (max-width: 49.99rem) { .hero > .hero-html { order: 2; } }
+@media (min-width: 50rem) {
+  .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+}
+.card { position: relative; }
+.card .body a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.card .body a:focus-visible::after { outline: 2px solid var(--sl-color-accent); }
+
+/* screenshot lightbox (element is created by Shot.astro) */
+.shot-lightbox { margin: auto; max-width: 96vw; max-height: 94vh; padding: 0; border: 0; background: transparent; overflow: auto; cursor: zoom-out; }
+.shot-lightbox img { display: block; width: auto; height: auto; max-width: 96vw; max-height: 94vh; border-radius: 14px; }
+.shot-lightbox::backdrop { background: rgba(7, 12, 26, .72); backdrop-filter: blur(10px); }
+
+/* search dialog, menus, scrollbars, selection */
+site-search dialog { border-radius: 22px; border: 1px solid var(--sl-color-hairline-light); box-shadow: var(--rf-shadow); }
+site-search dialog::backdrop { backdrop-filter: blur(8px); }
+::selection { background: color-mix(in srgb, var(--sl-color-accent) 28%, transparent); }
+.sidebar-pane, .right-sidebar { scrollbar-width: thin; scrollbar-color: var(--sl-color-hairline-light) transparent; }
+.right-sidebar-panel a[aria-current="true"] { font-weight: 600; }
+.sl-markdown-content :not(pre) > code { border-radius: 7px; background: color-mix(in srgb, var(--sl-color-accent) 11%, transparent); }
+.sl-markdown-content a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* motion: everything below is skipped when the system asks for less movement.
+   Entrances use `translate`/`scale` so hover `transform`s keep working. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  @keyframes rf-rise { from { opacity: 0; translate: 0 18px; } }
+  @keyframes rf-pop { from { opacity: 0; scale: .94; } }
+  @keyframes rf-float { 50% { translate: 0 -10px; } }
+  @keyframes rf-drift { to { transform: translate3d(2.5rem, 1.5rem, 0) scale(1.08); } }
+  @keyframes rf-spark { 30% { rotate: -9deg; scale: 1.12; } 60% { rotate: 6deg; } }
+
+  body::before { animation: rf-drift 18s ease-in-out infinite alternate; }
+
+  .hero .copy h1, .hero .copy .tagline, .hero .actions { animation: rf-rise .8s var(--rf-ease) backwards; }
+  .hero .copy .tagline { animation-delay: .08s; }
+  .hero .actions { animation-delay: .16s; }
+  .hero > .hero-html { animation: rf-pop 1s .12s var(--rf-ease) backwards; }
+  .hero-shot { animation: rf-float 7s 1.2s ease-in-out infinite; }
+
+  .site-title:hover img { animation: rf-spark .7s var(--rf-ease); }
+  .card:hover .icon { animation: rf-spark .7s var(--rf-ease); }
+  .hero .actions a svg { transition: translate .35s var(--rf-ease); }
+  .hero .actions a:hover svg { translate: 4px 0; }
+  .shot-zoom img { transition: scale .45s var(--rf-ease); }
+  .shot-zoom:hover img { scale: 1.012; }
+
+  .shot-lightbox[open] img { animation: rf-pop .35s var(--rf-ease); }
+  site-search dialog[open] { animation: rf-pop .3s var(--rf-ease); }
+
+  /* reveal on scroll, only where the browser can tie animation to scrolling */
+  @supports (animation-timeline: view()) {
+    .card, .shot, .starlight-aside, .sl-markdown-content table, .pagination-links a {
+      animation: rf-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .pagination-links a, .sidebar-content a, .hero .actions a { transition: none; transform: none !important; }
 }
