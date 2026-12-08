@@ -8,8 +8,7 @@ import feedsExams01Img from '@/assets/feeds-exams-01.png';
 import feedsExams02Img from '@/assets/feeds-exams-02.png';
 import { Aside } from '@astrojs/starlight/components';
 
-订阅课程通知后，RUFREE 会检查新通知里有没有考试时间或考场信息。
-匹配上的话，它会更新你日历里对应的那场考试。
+订阅课程通知后，RUFREE 会检查新通知里有没有考试时间或考场信息。匹配上的话，它会更新你日历里对应的那场考试。
 
 <Aside type="caution">
 这是**辅助**手段，不能替代学校的官方考试安排。时间和考场请以学校公布的为准。
@@ -59,13 +58,11 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 撤销某条更新
 
-每条自动应用的结果都可以撤销。撤销后，该考试恢复为之前的时间，
-并且**这条通知不会再被重复应用**。
+每条自动应用的结果都可以撤销。撤销后，该考试恢复为之前的时间，并且**这条通知不会再被重复应用**。
 
 ## 考试座位的姓氏
 
-有些课按姓氏分配考场。你可以填一个姓氏，RUFREE 在读到这类通知时
-会用它判断哪个考场是你的。这个字段最长 60 个字符，不填也不影响其他功能。
+有些课按姓氏分配考场。你可以填一个姓氏，RUFREE 在读到这类通知时会用它判断哪个考场是你的。这个字段最长 60 个字符，不填也不影响其他功能。
 
 <Shot
   id="feeds-exams-02"

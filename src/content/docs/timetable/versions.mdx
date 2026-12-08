@@ -8,8 +8,7 @@ import timetableVersions02Img from '@/assets/timetable-versions-02.png';
 import timetableVersions01Img from '@/assets/timetable-versions-01.png';
 import { Aside } from '@astrojs/starlight/components';
 
-每次导入课表都会生成一个**新版本**，旧版本不会被覆盖。
-每个学期在任一时刻只有一个版本处于「生效」状态。
+每次导入课表都会生成一个**新版本**，旧版本不会被覆盖。每个学期在任一时刻只有一个版本处于「生效」状态。
 
 ## 为什么要有版本
 
@@ -35,8 +34,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 切换版本
 
-在版本列表里选择一个归档版本启用即可。切换是整体替换：
-该学期由课表导入产生的课程会整体换成新版本的内容。
+在版本列表里选择一个归档版本启用即可。切换是整体替换：该学期由课表导入产生的课程会整体换成新版本的内容。
 
 <Aside type="note">
 切换版本只影响**导入的课程**。手动添加的事件不受影响。
@@ -46,8 +44,7 @@ import { Aside } from '@astrojs/starlight/components';
 
 生效版本是很多功能的判断依据，切换后请留意：
 
-- **课程通知订阅**要求这门课在当前生效的课表里。如果新版本里没有这门课了，
-  相关订阅会失去依据。
+- **课程通知订阅**要求这门课在当前生效的课表里。如果新版本里没有这门课了，相关订阅会失去依据。
 - **syllabus 上传**要求该学期有生效的课表。
 
 <Shot
