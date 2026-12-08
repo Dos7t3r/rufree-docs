@@ -49,6 +49,7 @@ export default defineConfig({
             { slug: "start/what-is-rufree", label: "RUFREE 是什么", translations: { en: "What is RUFREE" } },
             { slug: "start/accounts", label: "账号与登录", translations: { en: "Accounts and sign-in" } },
             { slug: "start/clients", label: "各平台客户端", translations: { en: "Apps and clients" } },
+            { slug: "start/notifications", label: "通知", translations: { en: "Notifications" } },
           ],
         },
         {
@@ -79,12 +80,22 @@ export default defineConfig({
           ],
         },
         {
+          label: "课程与自习",
+          translations: { en: "Courses and study" },
+          items: [
+            { slug: "courses/course-page", label: "课程主页与考试日历", translations: { en: "Course pages and exam calendar" } },
+            { slug: "study/rooms", label: "自习室", translations: { en: "Study rooms" } },
+          ],
+        },
+        {
           label: "好友与群组",
           translations: { en: "Friends and groups" },
           items: [
             { slug: "social/friends", label: "添加好友", translations: { en: "Adding friends" } },
             { slug: "social/groups", label: "群组与共同空闲", translations: { en: "Groups and shared free time" } },
             { slug: "social/calendar-links", label: "日历订阅链接", translations: { en: "Calendar subscription links" } },
+            { slug: "social/messages", label: "聊天", translations: { en: "Messages" } },
+            { slug: "social/meetups", label: "约人", translations: { en: "Meetups" } },
           ],
         },
         {
