@@ -3,6 +3,10 @@ title: Course pages and exam calendar
 description: Each course's page, the grade calculator, and where exam information comes from.
 ---
 
+import Shot from '@/components/Shot.astro';
+import coursesPage01Img from '@/assets/en/courses-page-01.png';
+import coursesExams01Img from '@/assets/en/courses-exams-01.png';
+
 ## Course page
 
 One page per course: the next exam, dates waiting for review, syllabus and materials, Quercus announcements,
@@ -17,3 +21,17 @@ Enter the weights and the marks you have, set a target, and see what you still n
 Only confirmed exams appear: ones you checked, ones shared within the course and ones shared by friends.
 Each shows where its time came from; the university's published schedule is authoritative. You are alerted
 when a course announcement moves an exam to another day.
+
+<Shot
+  id="courses-page-01"
+  src={coursesPage01Img}
+  caption="The top of a course page"
+  alt="The top of a course page"
+/>
+
+<Shot
+  id="courses-exams-01"
+  src={coursesExams01Img}
+  caption="The exam calendar"
+  alt="The exam calendar"
+/>

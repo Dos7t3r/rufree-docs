@@ -4,13 +4,9 @@ description: Export an .ics file from your school's schedule system, import it, 
 ---
 
 import Shot from '@/components/Shot.astro';
+import timetableImport02Img from '@/assets/en/timetable-import-02.png';
 import timetableImport01Img from '@/assets/timetable-import-01.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
-
-<Aside type="note">
-Sorry: the screenshots on this page show the Chinese version of the app. English screenshots are not available yet.
-</Aside>
-
 
 Your timetable is the foundation. Shared free time, course feeds and syllabus
 analysis all depend on it.
@@ -51,6 +47,7 @@ and nothing is imported until you confirm. Announcements are shared with classma
 
    <Shot
      id="timetable-import-02"
+  src={timetableImport02Img}
      caption="The difference between the new file and your current timetable"
      alt="RUFREE showing the difference between an imported timetable and the current one"
    />

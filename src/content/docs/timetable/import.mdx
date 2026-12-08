@@ -4,6 +4,7 @@ description: 从学校课表系统导出 .ics 并导入 RUFREE，以及导入后
 ---
 
 import Shot from '@/components/Shot.astro';
+import timetableImport02Img from '@/assets/timetable-import-02.png';
 import timetableImport01Img from '@/assets/timetable-import-01.png';
 import { Aside, Steps } from '@astrojs/starlight/components';
 
@@ -43,6 +44,7 @@ UofT 成员可以不下载文件，直接从学校系统带入课表、课程公
 
    <Shot
      id="timetable-import-02"
+  src={timetableImport02Img}
      caption="导入前的新旧课表差异对比"
      alt="RUFREE 显示新导入课表与当前课表的差异"
    />
