@@ -40,18 +40,31 @@ body::before {
 .site-title { font-family: var(--rf-display); font-size: 1.02rem; font-weight: 600; letter-spacing: -.01em; }
 h1, .hero h1 { font-family: var(--rf-display); letter-spacing: -.02em; }
 .content-panel h1 { font-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 600; }
-.sl-markdown-content h2 { font-weight: 700; letter-spacing: -.01em; }
+/* one calm type scale: headings close enough to the body to read as the same family */
+.sl-markdown-content h2 { font-size: clamp(1.3rem, 1.2rem + .5vw, 1.5rem); font-weight: 650; letter-spacing: -.005em; line-height: 1.35; }
+.sl-markdown-content h3 { font-size: 1.12rem; font-weight: 650; line-height: 1.4; }
+.sl-markdown-content h4 { font-size: 1rem; font-weight: 650; }
 
 /* floating glass header */
 .page > .header, header.header {
-  background: var(--rf-glass); backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  background: var(--rf-glass); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
   border-bottom: 1px solid var(--sl-color-hairline); box-shadow: 0 8px 30px -24px rgba(31, 55, 110, .5);
 }
+/* "On this page" bar under the header (phone/tablet): needs its own surface, because
+   --sl-color-bg-nav is transparent here and text would scroll through it. */
+mobile-starlight-toc nav {
+  background: color-mix(in srgb, var(--sl-color-black) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid var(--sl-color-hairline-light);
+}
+mobile-starlight-toc summary { background: transparent; border-bottom-color: transparent; }
+mobile-starlight-toc .toggle { border-radius: 999px; background: var(--rf-glass); border-color: var(--sl-color-hairline-light); }
+mobile-starlight-toc details[open] .dropdown { background: var(--sl-color-black); border-radius: 0 0 18px 18px; box-shadow: var(--rf-shadow); }
 .content-panel + .content-panel { border-top: 0; }
 .content-panel:first-of-type { padding-bottom: 0; }
 
 /* sidebar */
-.sidebar-content summary .large, .sidebar-content .group-label span { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+.sidebar-content summary .large, .sidebar-content .group-label span { font-size: .78rem; font-weight: 650; letter-spacing: .02em; color: var(--sl-color-gray-3); }
 .sidebar-content a { border-radius: 12px; padding-block: .38rem; transition: background .25s var(--rf-ease), transform .25s var(--rf-ease); }
 .sidebar-content a:hover:not([aria-current="page"]) { background: color-mix(in srgb, var(--sl-color-accent) 9%, transparent); transform: translateX(2px); }
 .sidebar-content a[aria-current="page"], .sidebar-content a[aria-current="page"]:hover {
@@ -66,27 +79,52 @@ h1, .hero h1 { font-family: var(--rf-display); letter-spacing: -.02em; }
 .card, .pagination-links a {
   background: var(--rf-glass); border: 1px solid var(--sl-color-hairline-light);
   box-shadow: inset 0 1px 0 var(--rf-rim), var(--rf-shadow);
-  transition: transform .45s var(--rf-ease), box-shadow .45s var(--rf-ease);
+  transition: border-color .3s, box-shadow .45s var(--rf-ease);
 }
-.card:hover, .pagination-links a:hover { transform: translateY(-3px); }
+/* hover never moves the box: at its edge it would slide out from under the pointer and flicker */
+.card:hover, .pagination-links a:hover { border-color: color-mix(in srgb, var(--sl-color-accent) 55%, transparent); box-shadow: inset 0 1px 0 var(--rf-rim), 0 0 0 3px color-mix(in srgb, var(--sl-color-accent) 12%, transparent), var(--rf-shadow); }
 .card .icon { border: 0; border-radius: 12px; background: color-mix(in srgb, var(--sl-color-accent) 14%, transparent); color: var(--sl-color-text-accent); }
 .shot img { border: 1px solid var(--sl-color-hairline-light); box-shadow: var(--rf-shadow); }
 .sl-markdown-content table { display: block; overflow-x: auto; border-collapse: separate; border-spacing: 0; background: var(--rf-glass); border: 1px solid var(--sl-color-hairline-light); }
 .sl-markdown-content :is(th, td):not(:where(.not-content *)) { padding: .65rem 1rem; }
 .starlight-aside { border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 35%, transparent); padding: 1rem 1.15rem; }
 
+/* previous / next: small label over a text-sized title */
+.pagination-links a { align-items: center; gap: .75rem; padding: .85rem 1.1rem; box-shadow: inset 0 1px 0 var(--rf-rim); font-size: .78rem; color: var(--sl-color-gray-3); }
+.pagination-links .link-title { margin-top: .15rem; font-size: 1rem; font-weight: 650; line-height: 1.4; color: var(--sl-color-white); }
+.pagination-links svg { flex: none; width: 1.1rem; height: 1.1rem; color: var(--sl-color-text-accent); }
+.hero .actions a, .right-sidebar-panel h2 { font-size: .95rem; font-weight: 600; }
+footer .meta { font-size: .8rem; }
+.sl-badge { border-radius: 99px; padding: .05rem .45rem; font-family: var(--sl-font); }
+
+/* featured entry on the home page */
+.rf-featured { margin-bottom: 1rem; }
+.rf-featured .card { background: linear-gradient(120deg, color-mix(in srgb, var(--sl-color-accent) 18%, var(--rf-glass)), var(--rf-glass) 62%); border-color: color-mix(in srgb, var(--sl-color-accent) 40%, transparent); }
+
 /* home hero */
 .hero { padding-block: clamp(3rem, 9vw, 6rem) 2rem; }
 .hero h1 { font-size: clamp(2.1rem, 1.5rem + 1.9vw, 2.9rem); line-height: 1.25; word-break: keep-all; text-wrap: balance; background: linear-gradient(115deg, var(--sl-color-white) 30%, var(--sl-color-accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero .actions a { border-radius: 999px; transition: transform .35s var(--rf-ease); }
-.hero .actions a:hover { transform: translateY(-2px); }
+.hero .actions a { border-radius: 999px; }
 .hero .actions a.primary { background: linear-gradient(135deg, #4a7dff, #2457e0); color: #fff; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(47, 102, 246, .9); }
 site-search button { border-radius: 999px !important; background: var(--rf-glass) !important; }
 
 /* home: wide product shot, whole card is the link */
-.hero-shot { display: block; width: 100%; max-width: 44rem; height: auto; margin-inline: auto; border-radius: 20px; border: 1px solid var(--sl-color-hairline-light); box-shadow: 0 40px 80px -40px rgba(31, 55, 110, .55); }
-:root:not([data-theme="light"]) .hero-shot { filter: brightness(.88); }
+.rf-slides { width: 100%; margin-inline: auto; }
+.rf-wide { max-width: 42rem; }
+.rf-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 22px; border: 1px solid var(--sl-color-hairline-light); box-shadow: 0 40px 80px -40px rgba(31, 55, 110, .55); }
+.rf-track::-webkit-scrollbar { display: none; }
+.rf-track img { flex: 0 0 100%; width: 100%; min-width: 0; height: auto; scroll-snap-align: center; margin: 0; }
+:root:not([data-theme="light"]) .rf-track img { filter: brightness(.9); }
+.rf-dots { display: flex; justify-content: center; margin-top: .75rem; }
+.rf-dots button { position: relative; width: 1.5rem; height: 1.5rem; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.rf-dots button::before { content: ""; position: absolute; inset: .55rem .5rem; border-radius: 99px; background: var(--sl-color-gray-4); transition: inset .3s var(--rf-ease), background .3s; }
+.rf-dots button[aria-current="true"]::before { inset: .55rem .15rem; background: var(--sl-color-accent); }
 .hero > .hero-html { width: 100%; min-width: 0; }
+/* pages without a sidebar have no phone menu, so keep the language switch in the header */
+@media (max-width: 49.99rem) {
+  html:not([data-has-sidebar]) .header .right-group { display: flex; justify-content: flex-end; }
+  html:not([data-has-sidebar]) .header .right-group :is(starlight-theme-select, .social-icons) { display: none; }
+}
 /* title first on phones, picture after the buttons */
 @media (max-width: 49.99rem) { .hero > .hero-html { order: 2; } }
 @media (min-width: 50rem) {
@@ -117,7 +155,6 @@ site-search dialog::backdrop { backdrop-filter: blur(8px); }
 
   @keyframes rf-rise { from { opacity: 0; translate: 0 18px; } }
   @keyframes rf-pop { from { opacity: 0; scale: .94; } }
-  @keyframes rf-float { 50% { translate: 0 -10px; } }
   @keyframes rf-drift { to { transform: translate3d(2.5rem, 1.5rem, 0) scale(1.08); } }
   @keyframes rf-spark { 30% { rotate: -9deg; scale: 1.12; } 60% { rotate: 6deg; } }
 
@@ -127,7 +164,6 @@ site-search dialog::backdrop { backdrop-filter: blur(8px); }
   .hero .copy .tagline { animation-delay: .08s; }
   .hero .actions { animation-delay: .16s; }
   .hero > .hero-html { animation: rf-pop 1s .12s var(--rf-ease) backwards; }
-  .hero-shot { animation: rf-float 7s 1.2s ease-in-out infinite; }
 
   .site-title:hover img { animation: rf-spark .7s var(--rf-ease); }
   .card:hover .icon { animation: rf-spark .7s var(--rf-ease); }
@@ -141,7 +177,7 @@ site-search dialog::backdrop { backdrop-filter: blur(8px); }
 
   /* reveal on scroll, only where the browser can tie animation to scrolling */
   @supports (animation-timeline: view()) {
-    .card, .shot, .starlight-aside, .sl-markdown-content table, .pagination-links a {
+    .shot, .starlight-aside, .sl-markdown-content table {
       animation: rf-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 30%;
     }
   }

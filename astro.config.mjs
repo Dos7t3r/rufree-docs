@@ -48,6 +48,7 @@ export default defineConfig({
           translations: { en: "Getting started" },
           items: [
             { slug: "start/what-is-rufree", label: "RUFREE 是什么", translations: { en: "What is RUFREE" } },
+            { slug: "start/school-import", label: "一键从学校导入", translations: { en: "Import from your school" }, badge: { text: "Beta", variant: "note" } },
             { slug: "start/accounts", label: "账号与登录", translations: { en: "Accounts and sign-in" } },
             { slug: "start/clients", label: "各平台客户端", translations: { en: "Apps and clients" } },
             { slug: "start/notifications", label: "通知", translations: { en: "Notifications" } },

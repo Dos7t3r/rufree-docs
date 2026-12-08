@@ -2,10 +2,15 @@
 title: RUFREE Docs
 description: How RUFREE works — importing your timetable, subscribing to course feeds, sharing free time with classmates, and what each feature reveals.
 template: splash
+head:
+  - tag: script
+    attrs:
+      type: module
+      src: /slides.js
 hero:
   tagline: Manage your classes, connect with classmates, find shared free time. This is what each feature does, and what it makes visible.
   image:
-    html: '<img class="hero-shot" src="/hero-en.webp" width="1440" height="859" alt="A week view with several friends&#39; timetables overlaid">'
+    html: '<div class="rf-slides rf-wide" data-slides><div class="rf-track"><img src="/hero/en/1.webp" width="1440" height="1080" alt="A week view with several friends&#39; timetables overlaid" loading="eager"><img src="/hero/en/2.webp" width="1440" height="1080" alt="The exam calendar" loading="lazy"><img src="/hero/en/3.webp" width="1440" height="1080" alt="Messages" loading="lazy"><img src="/hero/en/4.webp" width="1440" height="1080" alt="Study rooms" loading="lazy"></div><div class="rf-dots"><button type="button" aria-label="Picture 1"></button><button type="button" aria-label="Picture 2"></button><button type="button" aria-label="Picture 3"></button><button type="button" aria-label="Picture 4"></button></div></div>'
   actions:
     - text: What is RUFREE
       link: /en/start/what-is-rufree/
@@ -17,7 +22,13 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Badge, Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="rf-featured">
+<Card title="Import from your school" icon="rocket">
+  <Badge text="Beta" variant="note" /> Sign in once and bring over your timetable, announcements and syllabi. See [how it works](/en/start/school-import/).
+</Card>
+</div>
 
 <CardGrid stagger>
   <Card title="Start with your timetable" icon="clock">

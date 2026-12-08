@@ -2,10 +2,15 @@
 title: RUFREE 使用手册
 description: RUFREE 的功能说明：导入课表、订阅课程通知、与同学共享空闲时间，以及这些功能各自会公开什么。
 template: splash
+head:
+  - tag: script
+    attrs:
+      type: module
+      src: /slides.js
 hero:
   tagline: 管理课程、连接同学、找到共同空闲。这里讲清楚每个功能怎么用，以及它会公开什么。
   image:
-    html: '<img class="hero-shot" src="/hero-zh.webp" width="1440" height="859" alt="周视图里叠着几位好友的课表">'
+    html: '<div class="rf-slides rf-wide" data-slides><div class="rf-track"><img src="/hero/zh/1.webp" width="1440" height="1080" alt="周视图里叠着几位好友的课表" loading="eager"><img src="/hero/zh/2.webp" width="1440" height="1080" alt="考试日历" loading="lazy"><img src="/hero/zh/3.webp" width="1440" height="1080" alt="消息" loading="lazy"><img src="/hero/zh/4.webp" width="1440" height="1080" alt="自习室" loading="lazy"></div><div class="rf-dots"><button type="button" aria-label="第 1 张"></button><button type="button" aria-label="第 2 张"></button><button type="button" aria-label="第 3 张"></button><button type="button" aria-label="第 4 张"></button></div></div>'
   actions:
     - text: RUFREE 是什么
       link: /start/what-is-rufree/
@@ -17,24 +22,26 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Badge, Card, CardGrid } from '@astrojs/starlight/components';
+
+<div class="rf-featured">
+<Card title="一键从学校导入" icon="rocket">
+  <Badge text="Beta" variant="note" /> 登录一次学校账号，课表、课程公告和 syllabus 一次带进来。见[怎么用](/start/school-import/)。
+</Card>
+</div>
 
 <CardGrid stagger>
   <Card title="先导入课表" icon="clock">
-    几乎所有功能都以课表为前提。从学校课表系统导出 `.ics` 再导入，
-    课表会按学期保存版本。见[导入课表](/timetable/import/)。
+    几乎所有功能都以课表为前提。从学校课表系统导出 `.ics` 再导入，课表会按学期保存版本。见[导入课表](/timetable/import/)。
   </Card>
   <Card title="订阅课程通知" icon="rss">
-    贴入 Quercus 课程通知的 RSS 链接，RUFREE 会读取通知并尝试找出考试时间和考场。
-    见[订阅课程通知](/feeds/subscribe/)。
+    贴入 Quercus 课程通知的 RSS 链接，RUFREE 会读取通知并尝试找出考试时间和考场。见[订阅课程通知](/feeds/subscribe/)。
   </Card>
   <Card title="搞清楚谁能看见什么" icon="setting">
-    每个事件都有独立的可见性，账号另有一组总开关。
-    开始共享前请先读[可见性设置](/privacy/visibility/)。
+    每个事件都有独立的可见性，账号另有一组总开关。开始共享前请先读[可见性设置](/privacy/visibility/)。
   </Card>
   <Card title="Assistant 不会直接改你的日历" icon="approve-check">
-    上传 syllabus 后它生成的是**草稿**，需要你逐条审核后才会写入。
-    见[审核草稿](/assistant/review/)。
+    上传 syllabus 后它生成的是**草稿**，需要你逐条审核后才会写入。见[审核草稿](/assistant/review/)。
   </Card>
 </CardGrid>
 
