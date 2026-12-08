@@ -15,7 +15,7 @@ This is the page worth two minutes of your time.
 Visibility in RUFREE is decided by two layers together:
 
 ```
-Layer 1: each event's visibility (Private / Busy / Friends / Groups)
+Layer 1: each event's visibility (Friends see details / Busy only / Only me)
             ↓ AND
 Layer 2: account switches (course details, location, live status, …)
             ↓
@@ -28,10 +28,9 @@ They combine as AND — **either layer can hold something back.**
 
 | Visibility | Effect |
 | --- | --- |
-| Private | Hidden entirely; the time does not even count as busy |
-| Busy | Shows as "busy" with no details |
-| Friends | Friends see the details |
-| Groups | Group members see the details |
+| Friends see details | Friends and group members see the details |
+| Busy only | Shows as "busy" with no details |
+| Only me | Hidden entirely; the time does not even count as busy |
 
 New events take your account's **default visibility**. Changing that default does
 **not** apply to events that already exist.
@@ -49,6 +48,7 @@ New events take your account's **default visibility**. Changing that default doe
 | --- | --- |
 | Show course details | With this off, even a "Friends" event shows only as busy |
 | Show location | Whether rooms and locations are visible |
+| Friends see my exam room | When rooms are split by surname, whether friends see yours |
 | Show live status | Whether others can see that you are in class right now |
 | Discoverable | With this off, you do not appear in search |
 | Show courses to non-friends | Whether people who are not friends can see your courses |
@@ -63,16 +63,16 @@ New events take your account's **default visibility**. Changing that default doe
 ## Common situations
 
 **Share free time without revealing what I study**
-→ Set events to "Busy", or turn off "Show course details". Shared free time still works.
+→ Set events to "Busy only", or turn off "Show course details". Shared free time still works.
 
-**Only the project team, not all my friends**
-→ Mark those events "Groups", not "Friends".
+**Only the project team**
+→ There is no group-only option: "Friends see details" is visible to friends and to group members.
 
 **Do not let anyone find me**
 → Turn off "Discoverable".
 
 **A few classes are personal**
-→ Mark just those events "Private" and leave the rest alone.
+→ Mark just those events "Only me" and leave the rest alone.
 
 <Aside type="caution">
 Before you share, confirm the result from the other side rather than trusting the
@@ -81,8 +81,8 @@ settings page alone.
 
 ## Shared free time is the exception
 
-It reads only busy/free, never details, so setting everything to "Busy" does not
+It reads only busy/free, never details, so setting everything to "Busy only" does not
 affect it.
 
-The one catch is "Private": private events **do not** count as busy, so others may
+The one catch is "Only me": those events **do not** count as busy, so others may
 treat that time as free.
