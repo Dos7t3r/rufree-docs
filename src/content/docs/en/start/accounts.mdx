@@ -19,11 +19,20 @@ Your username is your public handle; your profile lives at `/people/<username>`.
 The rules: **3 to 24 characters, lowercase letters, digits and underscores only**
 (`a-z`, `0-9`, `_`). Usernames are unique, so saving fails if one is already taken.
 
+Changing a username is rate limited (once every 30 days by default); settings shows when you can
+change it again. Administrators can also turn changes off.
+
 ## Signing in
 
-The web app supports email code sign-in. The Windows, macOS and Android apps and the
-web app **share one account**, so your timetable, friends and settings follow you
-without setting anything up again on each device.
+The sign-in page may offer any of these; what it shows is what is available:
+
+- Email code
+- Google or Apple account
+- A passkey (fingerprint, face or device unlock), after you add one in settings
+- QR sign-in: scan with a RUFREE app that is already signed in
+
+The iPhone, Android, Windows and macOS apps and the web app **share one account**, so your timetable,
+friends and settings follow you to every device.
 
 ## What is in your profile
 
