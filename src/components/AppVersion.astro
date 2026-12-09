@@ -1,0 +1,50 @@
+---
+/**
+ * "Written for version X" note for a page about an app. In the browser it asks the public
+ * latest-version endpoint and, when the newest release has moved on by a minor version or more
+ * (1.7 -> 1.8), adds a warning that screens may have changed. If the request fails, only the
+ * first line shows.
+ */
+interface Props { platform: "android" | "windows" | "macos"; version: string; lang: "zh" | "en" }
+const { platform, version, lang } = Astro.props;
+const name = { android: "Android", windows: "Windows", macos: "macOS" }[platform];
+const zh = lang === "zh";
+---
+
+<aside class="app-version" data-platform={platform} data-version={version} data-zh={zh ? "1" : "0"}>
+  <p>
+    {zh ? `本页按 ${name} 版 ${version} 写成，截图来自演示版，数据是虚构的。` : `Written for ${name} ${version}. Screenshots come from a demo build with made-up data.`}
+  </p>
+  <p class="stale" hidden></p>
+</aside>
+
+<script>
+  // The one place the docs know where the release information lives.
+  const LATEST = "https://web.rufree.app/api/app/latest";
+  const minor = (v: string) => v.split(".").slice(0, 2).map(Number);
+  for (const note of document.querySelectorAll<HTMLElement>(".app-version")) {
+    const { platform, version, zh } = note.dataset;
+    fetch(`${LATEST}?platform=${platform}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(({ version: latest }: { version?: string }) => {
+        if (!latest || !version) return;
+        const [a, b] = minor(version);
+        const [x, y] = minor(latest);
+        if (x < a || (x === a && y <= b)) return;
+        const warn = note.querySelector<HTMLElement>(".stale")!;
+        warn.textContent = zh === "1"
+          ? `最新版已是 ${latest}，本页可能还没跟上，界面和步骤以 App 里看到的为准。`
+          : `The newest release is ${latest}, so this page may be behind. Trust what you see in the app.`;
+        warn.hidden = false;
+        note.classList.add("is-stale");
+      })
+      .catch(() => {});
+  }
+</script>
+
+<style>
+  .app-version { margin: 0 0 1.5rem; padding: 0.7rem 1rem; border-radius: 14px; border: 1px solid var(--sl-color-hairline-light); background: color-mix(in srgb, var(--sl-color-accent) 8%, transparent); font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+  .app-version p { margin: 0; }
+  .app-version .stale { margin-top: 0.35rem; font-weight: 600; color: var(--sl-color-orange, #f2a516); }
+  .app-version.is-stale { border-color: color-mix(in srgb, #f2a516 55%, transparent); background: color-mix(in srgb, #f2a516 10%, transparent); }
+</style>

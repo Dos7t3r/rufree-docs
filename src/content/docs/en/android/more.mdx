@@ -1,0 +1,63 @@
+---
+title: More features and settings
+description: Exams and deadlines, tasks, meetups, home-screen widgets and settings in the Android app.
+---
+
+import PhoneShots from '@/components/PhoneShots.astro';
+import AppVersion from '@/components/AppVersion.astro';
+import exams_en from '@/assets/android/en/exams.webp';
+import tasks_en from '@/assets/android/en/tasks.webp';
+import meetups_en from '@/assets/android/en/meetups.webp';
+import widgets_en from '@/assets/android/en/widgets.webp';
+import settings_en from '@/assets/android/en/settings.webp';
+
+<AppVersion platform="android" version="1.7.4" lang="en" />
+
+Most of these are under the **Me** tab.
+
+## Exams and deadlines
+
+<PhoneShots items={[
+  { src: exams_en, caption: "Exams & deadlines", alt: "Exams and deadlines: countdown to the next exam and what follows" },
+]} />
+
+The top card counts down to your next exam; below, exams and assignment deadlines are listed by date and can be filtered by "All / Exams / Deadlines". For which dates to trust, see [Exam times and rooms](/en/feeds/exams/).
+
+## Tasks
+
+<PhoneShots items={[
+  { src: tasks_en, caption: "Tasks", alt: "Task list: today and the next seven days" },
+]} />
+
+View by "All / Today / Flagged / Done", or filter by course. "+" at the top right adds a task.
+
+## Time together
+
+<PhoneShots items={[
+  { src: meetups_en, caption: "Time together", alt: "Time together: who, what and when" },
+]} />
+
+Pick friends, what you will do (meal, study, coffee, sport or other), when, and for how long, then send the invitation. Replies come back here. See [Meetups](/en/social/meetups/).
+
+## Home-screen widgets
+
+<PhoneShots items={[
+  { src: widgets_en, caption: "Widget preview", alt: "Widget preview: Next event, Next hour, Day arc" },
+]} />
+
+**Me › Widgets** previews each widget; tap "Add to home screen" to put it on your phone.
+
+## Settings
+
+<PhoneShots items={[
+  { src: settings_en, caption: "Settings", alt: "Settings: notifications, look and language, home and calendar" },
+]} />
+
+The gear at the top right of **Me**:
+
+- **Push notifications**: class, exam and friend reminders need it; it reads "Off" until you turn it on.
+- **What this phone alerts for**, **Next-class notification**: choose which reminders sound.
+- **Theme & wallpaper, Appearance, Language**: the look, and switching between Chinese and English.
+- **Open to, Calendar style**: which page the app opens on, and which calendar view it uses by default.
+- **Question mark on exams / coursework**: exams and assignments whose dates are not verified are not drawn in calendar cells; details still say "unverified". Rescheduling alerts are not affected.
+- Further down: sign-in methods, authorized apps, storage and cache, AI assistant memory, and Version updates under About.

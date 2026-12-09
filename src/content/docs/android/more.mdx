@@ -1,0 +1,63 @@
+---
+title: 更多功能与设置
+description: Android 版的考试与截止、任务、约时间、桌面小组件和设置。
+---
+
+import PhoneShots from '@/components/PhoneShots.astro';
+import AppVersion from '@/components/AppVersion.astro';
+import exams_zh from '@/assets/android/zh/exams.webp';
+import tasks_zh from '@/assets/android/zh/tasks.webp';
+import meetups_zh from '@/assets/android/zh/meetups.webp';
+import widgets_zh from '@/assets/android/zh/widgets.webp';
+import settings_zh from '@/assets/android/zh/settings.webp';
+
+<AppVersion platform="android" version="1.7.4" lang="zh" />
+
+以下入口大多在 **我的** 标签页里。
+
+## 考试与截止
+
+<PhoneShots items={[
+  { src: exams_zh, caption: "考试与截止", alt: "考试与截止：下一场考试倒计时和之后的安排" },
+]} />
+
+顶部卡片是下一场考试的倒计时，下面按日期列出考试和作业截止，可以按「全部 / 考试 / 截止」筛选。哪些日期可信，见[考试时间与考场](/feeds/exams/)。
+
+## 任务
+
+<PhoneShots items={[
+  { src: tasks_zh, caption: "任务", alt: "任务列表：今天和未来七天" },
+]} />
+
+按「全部 / 今天 / 标记 / 已完成」查看，也可以按课程筛选。右上角的「+」添加任务。
+
+## 约时间
+
+<PhoneShots items={[
+  { src: meetups_zh, caption: "约时间", alt: "约时间：选好友、做什么、什么时候" },
+]} />
+
+选好友、做什么（吃饭、自习、咖啡、运动或其他）、什么时候、多长，再发出邀约。对方的回应会回到这里。完整说明见[约人](/social/meetups/)。
+
+## 桌面小组件
+
+<PhoneShots items={[
+  { src: widgets_zh, caption: "小组件预览", alt: "小组件预览：下一站、一小时、日轨" },
+]} />
+
+**我的 › 小组件** 可以预览各款小组件，点「添加到桌面」放到手机桌面。
+
+## 设置
+
+<PhoneShots items={[
+  { src: settings_zh, caption: "设置", alt: "设置页：通知、外观与语言、首页与课表" },
+]} />
+
+**我的** 右上角的齿轮：
+
+- **推送通知**：上课、考试和好友提醒需要它，没开时这里显示「未开启」。
+- **这台手机提醒哪些**、**课前通知**：决定哪些提醒会响。
+- **主题与壁纸、深色模式、语言**：外观和中英文切换。
+- **启动页、课表样式**：打开 App 先看哪一页，课表默认用哪种看法。
+- **考试、作业显示小问号**：日期没经过核实的考试和作业，不在日历格子上显示，点开详情仍会写明「未核实」。改期提醒不受影响。
+- 往下还有登录方式、授权应用、存储与缓存、AI 助手记忆，以及关于里的版本更新。

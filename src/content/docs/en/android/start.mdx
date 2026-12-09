@@ -1,0 +1,40 @@
+---
+title: Getting around the Android app
+description: How to install and update the Android app, and what each of the five tabs is for.
+---
+
+import PhoneShots from '@/components/PhoneShots.astro';
+import AppVersion from '@/components/AppVersion.astro';
+import { Aside } from '@astrojs/starlight/components';import today_en from '@/assets/android/en/today.webp';
+import schedule_day_en from '@/assets/android/en/schedule-day.webp';
+import messages_en from '@/assets/android/en/messages.webp';
+import people_en from '@/assets/android/en/people.webp';
+import me_en from '@/assets/android/en/me.webp';
+
+<AppVersion platform="android" version="1.7.4" lang="en" />
+
+## Install and update
+
+The installer is on the [download page](https://rufree.app/download) and needs Android 8.0 or newer; see [Apps and clients](/en/start/clients/). It is the same account as the web app; sign-in options are in [Accounts and sign-in](/en/start/accounts/).
+
+To update, go to **Me › Settings › About › Version updates and changelog**. The current version is shown there.
+
+## The five tabs
+
+<PhoneShots items={[
+  { src: today_en, caption: "Today", alt: "Today: status card and Everyone's day" },
+  { src: schedule_day_en, caption: "Calendar", alt: "Calendar: the day's classes and friends" },
+  { src: messages_en, caption: "Messages", alt: "Messages: chats and notifications" },
+  { src: people_en, caption: "People", alt: "People: friends list" },
+  { src: me_en, caption: "Me", alt: "Me: profile card and entry points" },
+]} />
+
+- **Today**: the top card says what class you are in and what is next, and turns into a bedtime note at night. "Everyone's day" shows how many friends are in class and how many are free; tap it for details. Below are shortcuts to Exams, Tasks and Study rooms.
+- **Calendar**: the day's classes and events, with friends' classes layered on top. See [Schedule and events](/en/android/schedule/).
+- **Messages**: two parts, "Chats" and "Notifications". Chats can be searched and filtered by unread or groups.
+- **People**: "Friends", "Requests" and "Discover". Friends can be searched by name, note or major.
+- **Me**: your profile card, QR code and the entry points to everything else; the gear at the top right is Settings. Below are Schedules, Exams, Tasks and Key dates, then groups for Study, People, Personal and sync, and Apps and connections. At the very bottom you can switch account or sign out.
+
+<Aside>
+Features without a screenshot here, such as study rooms, badges and stickers, all have entries under Me. Study rooms are covered in [Study rooms](/en/study/rooms/).
+</Aside>

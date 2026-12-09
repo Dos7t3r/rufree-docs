@@ -40,6 +40,7 @@ export default defineConfig({
       lastUpdated: true,
       // Our own 404 content lives in src/content/docs/404.md and en/404.md.
       disable404Route: true,
+      head: [{ tag: "script", attrs: { type: "module", src: "/lightbox.js" } }],
       customCss: ["./src/styles/custom.css"],
       editLink: { baseUrl: "https://github.com/Dos7t3r/rufree-docs/edit/main/" },
       sidebar: [
@@ -52,6 +53,15 @@ export default defineConfig({
             { slug: "start/accounts", label: "账号与登录", translations: { en: "Accounts and sign-in" } },
             { slug: "start/clients", label: "各平台客户端", translations: { en: "Apps and clients" } },
             { slug: "start/notifications", label: "通知", translations: { en: "Notifications" } },
+          ],
+        },
+        {
+          label: "Android App",
+          translations: { en: "Android app" },
+          items: [
+            { slug: "android/start", label: "上手：五个标签页", translations: { en: "Getting around" } },
+            { slug: "android/schedule", label: "课表与日程", translations: { en: "Schedule and events" } },
+            { slug: "android/more", label: "更多功能与设置", translations: { en: "More features and settings" } },
           ],
         },
         {

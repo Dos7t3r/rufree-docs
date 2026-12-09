@@ -1,0 +1,40 @@
+---
+title: Android App 上手
+description: Android 版怎么安装和更新，底部五个标签页各管什么。
+---
+
+import PhoneShots from '@/components/PhoneShots.astro';
+import AppVersion from '@/components/AppVersion.astro';
+import { Aside } from '@astrojs/starlight/components';import today_zh from '@/assets/android/zh/today.webp';
+import schedule_day_zh from '@/assets/android/zh/schedule-day.webp';
+import messages_zh from '@/assets/android/zh/messages.webp';
+import people_zh from '@/assets/android/zh/people.webp';
+import me_zh from '@/assets/android/zh/me.webp';
+
+<AppVersion platform="android" version="1.7.4" lang="zh" />
+
+## 安装和更新
+
+安装包在[下载页](https://rufree.app/download)，需要 Android 8.0 及以上，详见[各平台客户端](/start/clients/)。账号和网页版是同一个，登录方式见[账号与登录](/start/accounts/)。
+
+更新在 **我的 › 设置 › 关于 › 版本更新与更新日志**，那里会显示当前版本。
+
+## 底部五个标签页
+
+<PhoneShots items={[
+  { src: today_zh, caption: "今天", alt: "今天页：状态卡片和大家的今天" },
+  { src: schedule_day_zh, caption: "课表", alt: "课表页：当天的课和好友" },
+  { src: messages_zh, caption: "消息", alt: "消息页：聊天和通知" },
+  { src: people_zh, caption: "同学", alt: "同学页：好友列表" },
+  { src: me_zh, caption: "我的", alt: "我的页：资料卡和各功能入口" },
+]} />
+
+- **今天**：最上面的卡片告诉你现在在上什么课、下一节是什么，晚上会变成睡觉提示。下面的「大家的今天」显示有几位好友在上课、几位有空，点进去看详情。再往下是考试与截止、任务、自习室的快捷入口。
+- **课表**：当天的课和日程，好友的课可以叠在上面。详见[课表与日程](/android/schedule/)。
+- **消息**：「聊天」和「通知」两个分页。聊天可以搜索，也可以按未读、群组筛选。
+- **同学**：「好友」「申请」「发现」三个分页，好友可以按名字、备注或专业搜索。
+- **我的**：资料卡、二维码和各功能入口；右上角的齿轮是设置。往下依次是课表版本、考试与截止、任务、校历，然后是学习、同学、个性与同步、合作与连接几组。最底部可以切换账号或退出登录。
+
+<Aside>
+没截图的功能，比如自习室、勋章、贴纸，在「我的」里都能找到入口。自习室的用法见[自习室](/study/rooms/)。
+</Aside>
