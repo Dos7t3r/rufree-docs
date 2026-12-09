@@ -1,0 +1,36 @@
+---
+title: 源代码与版本
+description: 学校连接功能的公开仓库、每个版本的下载和校验值，以及旧版本说明。
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+公开仓库：**[github.com/Dos7t3r/RUFREE-Connector](https://github.com/Dos7t3r/RUFREE-Connector)**，使用 AGPL-3.0 许可证。使用这份代码的作品必须保留声明，并注明来源于 RUFREE（rufree.app）；“RUFREE”名称和标志不在授权范围内。
+
+## 里面有什么
+
+| 目录 | 内容 |
+| --- | --- |
+| `extension/` | 完整的浏览器插件，和商店里发布的一致 |
+| `android/school-connect/` | Android 应用中的学校连接部分，用来阅读；它依赖应用的其他部分，不能单独构建 |
+| `server/` | 接收插件上传的服务器代码，同样用来阅读；服务器密钥和成员令牌的签发有意不放在这里 |
+| `SHA256SUMS` | 每个文件的校验值，用来[对照已安装的插件](/verify/) |
+
+## 版本
+
+每个发布版本都有一个 tag，仓库里的 `VERSION.json` 写明它对应的插件和 Android 版本。
+
+| 版本 | 状态 | 说明 |
+| --- | --- | --- |
+| 插件 1.1.0 / Android 1.7.4 | 现行版本 | 读取范围见 `extension/collect.js` |
+| 下一个版本 | 即将发布 | 新增「活动记录」页；读取范围不变 |
+
+如果你装的是旧版本，请在仓库里找到那个版本的 tag，看它当时的代码；旧版本在这张表里会标注为“旧版本”。
+
+<Aside type="note" title="更新不会扩大读取范围">
+以后的更新只会改进其他功能。如果这项功能将来必须读取新的内容，我们会先更新[隐私政策](https://rufree.app/privacy)和公开代码，并在使用前重新征求你的同意。
+</Aside>
+
+## 许可与引用
+
+本仓库的 NOTICE 文件写明了附加条款。简单说：可以阅读、检查、按 AGPL 使用，但必须保留版权声明、注明来源于 RUFREE，不能把修改版冒充官方版本。

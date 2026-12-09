@@ -1,0 +1,48 @@
+---
+title: How it works — where the data goes
+description: From you signing in at the school to data reaching your RUFREE account, what happens at each step and where.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+## One picture
+
+```text
+Your browser / phone
+ ├─ School page (acorn / q.utoronto.ca)  ← you sign in here; the password goes only to the school
+ │    └─ the collector collect.js runs inside this page, GET requests only
+ │         and hands the timetable, feed links, due times and course files to the extension / app
+ └─ Extension / app
+      └─ only after you confirm a first import, sends them to RUFREE (your own account)
+```
+
+## Step by step
+
+<Steps>
+
+1. **You sign in on the school's own page.** The password goes into the school's web page and through none of RUFREE's code. The school sign-in already in your browser is kept by the browser itself.
+2. **The collector runs inside the school page.** It uses your existing sign-in to ask the same site for your own data, GET only; every path it may read is written in `collect.js`. Its result goes only to the extension or app, not to any other site.
+3. **You look it over first.** What was read is listed for you to check; nothing is uploaded before you confirm a first import.
+4. **It is uploaded to your own account.** The browser extension uses its own token to upload to `web.rufree.app/api/connector/...`, and those requests carry no school cookie (`credentials: "omit"`). The server keeps only a hash of the token; unlinking in the extension or the site settings voids it at once.
+5. **Automatic updates (optional).** When you open ACORN or Quercus it updates, at most every 6 hours per site, sending only what is new; a timetable difference only prompts you, and changes nothing until you confirm.
+6. **Disconnect.** Disconnecting voids the token; on Android it also clears the school sign-in, cookies and sync history kept in the app.
+
+</Steps>
+
+## What the server does with it
+
+- It receives the timetable, announcement feed links, assignment names and times, and the course files you chose; not your school password or cookies.
+- Feed links stay on the server and are never shown to others; announcement posts are shared with classmates by default, which you can switch off at the first confirmation.
+- The code is in the `server/` folder, to read alongside.
+
+## What is different on Android
+
+The Android app opens the school pages in a page inside the app. The collector runs only on pages whose host is exactly `q.utoronto.ca` or `acorn.utoronto.ca`; the school's sign-in page is on another host, so it never runs there. The app exposes no native interface to web pages; results are read from a page variable. The school sign-in stays on the phone only, so automatic updates do not need you to sign in every time; when you press "Disconnect" or sign out of RUFREE, the app clears those cookies and the sync history.
+
+<Aside type="caution" title="We will not say it is impossible">
+A page inside an app can technically be made to expose what is typed into it. Our code does not do that and the code is public so you can check, but we will not call it technically impossible.
+</Aside>
+
+## What it does not do
+
+It does not read grades, fees, messages or your submissions; it keeps no browsing history; it does not upload your school password or school cookies; and it does not start reading anything new without you knowing.

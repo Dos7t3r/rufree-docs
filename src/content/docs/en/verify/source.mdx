@@ -1,0 +1,36 @@
+---
+title: Source code and versions
+description: The public repository of the school-connect feature, the checksums for each version, and notes on older versions.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Public repository: **[github.com/Dos7t3r/RUFREE-Connector](https://github.com/Dos7t3r/RUFREE-Connector)**, under AGPL-3.0. Work that uses this code must keep the notices and state that it is based on code from RUFREE (rufree.app); the name "RUFREE" and its logo are not licensed.
+
+## What is in it
+
+| Folder | Contents |
+| --- | --- |
+| `extension/` | The complete browser extension, as published |
+| `android/school-connect/` | The school-connect part of the Android app, for reading; it depends on the rest of the app and cannot be built alone |
+| `server/` | The server code that receives the extension's uploads, also for reading; server secrets and member-token signing are deliberately not included |
+| `SHA256SUMS` | A checksum for every file, to [compare with the installed extension](/en/verify/) |
+
+## Versions
+
+Every release has a tag, and `VERSION.json` in the repository says which extension and Android versions it matches.
+
+| Version | Status | Notes |
+| --- | --- | --- |
+| Extension 1.1.0 / Android 1.7.4 | Current | What it reads is in `extension/collect.js` |
+| Next version | Coming | Adds the Activity page; what it reads is unchanged |
+
+If you run an older version, find its tag in the repository to see the code it had; older versions are marked "older" in this table.
+
+<Aside type="note" title="Updates do not widen what is read">
+Later updates only improve other features. If this feature ever has to read something new, we will first update the [privacy policy](https://rufree.app/privacy) and the public code, and ask for your consent again before it is used.
+</Aside>
+
+## License and credit
+
+The repository's NOTICE file has the additional terms. In short: you may read, check and use the code under the AGPL, but you must keep the notices, state that it is based on code from RUFREE, and not present a modified version as the official one.
