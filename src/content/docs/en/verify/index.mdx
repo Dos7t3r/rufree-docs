@@ -1,0 +1,90 @@
+---
+title: Check it yourself — what it really does
+description: The school-connect code is public. Use the Activity page, checksums and your browser's network panel to check what it reads and what it sends.
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+Signing in to your school account is a high level of trust, so we would rather you **check** than just believe us. This page shows three ways, simplest first.
+
+<Aside type="note" title="Scope">
+This page, and the promises in the repository, cover only the "connect school" feature: the browser extension and the feature of the same name in the Android app. How RUFREE handles data in its other features is in the [privacy policy](https://rufree.app/privacy).
+</Aside>
+
+## What it promises
+
+- Only **read-only (GET)** requests to the University of Toronto's ACORN and Quercus, reading your own timetable, exam slots, course announcement feed links, assignment names and due times, and course files named syllabus, outline or schedule.
+- No grades, fees, messages or your submissions.
+- Your school password is typed only into the school's own page. RUFREE does not read, keep or upload it, and does not upload your sign-in cookies for the school sites.
+- Nothing is uploaded before you confirm a first import.
+- Updates only change other features. If it ever has to read something new, the privacy policy and the public code are updated first and you are asked for consent again.
+
+Every path it reads is in one file, [`extension/collect.js`](https://github.com/Dos7t3r/RUFREE-Connector/blob/main/extension/collect.js), under a hundred lines.
+
+## Way 1: read the Activity page (simplest)
+
+<Aside type="note" title="From the next version">
+The Activity page arrives in the next version. The store's extension 1.1.0 and Android 1.7.4 do not have it yet. On those versions use way 2 or way 3.
+</Aside>
+
+<Steps>
+
+1. Extension: click the RUFREE Connector icon in the toolbar and choose "Activity". Android: open "School sync" and tap "Activity" on the intro or the finished page.
+2. Every line is a request it really made: which school pages it read (similar requests grouped, with a count) and what it uploaded to RUFREE.
+3. Compare those paths with `collect.js`. None is outside the list.
+
+</Steps>
+
+The Activity page is kept only in your own browser or phone and holds paths, counts and sizes, never content, file names, feed links or sign-in details. You can clear it at any time.
+
+## Way 2: compare the installed extension with the public code
+
+The public repository has a `SHA256SUMS` file with a checksum for every file. The installed extension's files are on your computer, so you can compare them one by one.
+
+<Steps>
+
+1. In Edge open `edge://extensions`, turn on Developer mode, find RUFREE Connector and note its ID and version.
+2. Find that version's tag in the [source and versions](/en/verify/source/) page and download the `SHA256SUMS` of that tag.
+3. Open the extension's folder on your computer:
+   - macOS: `~/Library/Application Support/Microsoft Edge/Default/Extensions/<ID>/<version>_0/`
+   - Windows: `%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Extensions\<ID>\<version>_0\`
+   - If you use a profile other than the default one, replace `Default` with its folder.
+4. In a terminal (macOS / Linux; use the folder from the previous step):
+
+   ```bash
+   grep '  extension/' SHA256SUMS | sed 's#  extension/#  #' > /tmp/connector.sums
+   cd "<extension folder>"
+   shasum -a 256 -c /tmp/connector.sums
+   ```
+
+</Steps>
+
+<Aside type="caution" title="Two normal differences">
+The browser adds a `_metadata` folder, and usually adds fields such as `key` to the installed `manifest.json`, so that one file will not match. Open it and compare the contents; every other file should say OK.
+</Aside>
+
+## Way 3: watch its network requests
+
+Your browser's developer tools show every request it makes, without relying on our Activity page.
+
+<Steps>
+
+1. Open `edge://extensions`, click "Service worker" (inspect views) on the RUFREE Connector card and switch to **Network**. Uploads to RUFREE appear here; they should only go to `web.rufree.app/api/connector/...`.
+2. Open an ACORN or Quercus page, press F12 and switch to Network. Press "Sync now" in the extension; the requests to the school appear here. All should be GET, with paths found in `collect.js`.
+3. Also look at the headers: your password is not in them, and the uploads carry no school cookie.
+
+</Steps>
+
+## Verifying on Android
+
+The Android app's full source is not public; the school-connect part is. So **the install package cannot be rebuilt byte for byte from source**, and we say so plainly. On Android you can:
+
+- use the Activity page to see the requests it really made;
+- read the [public code](https://github.com/Dos7t3r/RUFREE-Connector/tree/main/android/school-connect): the collector runs only on pages whose host is exactly `q.utoronto.ca` or `acorn.utoronto.ca`; the sign-in page is on another host, so it never runs there; and the app exposes no native interface to web pages;
+- watch the phone's network traffic with your own capture tool.
+
+On Android the school sign-in happens in a page inside the app, and technically the app is able to read what is typed into a page. We will not claim that it "cannot": the code does not do it, and the code is public so you can check. If you would rather not, use the extension on a computer, or import by hand.
+
+## Schools and security reports
+
+If you work at a school, or found a security or privacy problem, write to [security@rufree.app](mailto:security@rufree.app). Please keep verification codes, feed links, tokens and personal schedules out of public issues.

@@ -120,6 +120,15 @@ export default defineConfig({
           ],
         },
         {
+          label: "学校连接：公开与验证",
+          translations: { en: "School connect: open and verifiable" },
+          items: [
+            { slug: "verify", label: "自己验证它做了什么", translations: { en: "Check it yourself" } },
+            { slug: "verify/how-it-works", label: "原理解析", translations: { en: "How it works" } },
+            { slug: "verify/source", label: "源代码与版本", translations: { en: "Source code and versions" } },
+          ],
+        },
+        {
           label: "开发者",
           translations: { en: "Developers" },
           items: [

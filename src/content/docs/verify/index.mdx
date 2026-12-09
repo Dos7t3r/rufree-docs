@@ -1,0 +1,90 @@
+---
+title: 自己验证：它到底做了什么
+description: 学校连接功能的代码是公开的。这里教你用活动记录、校验值和浏览器的网络面板，自己核对它读了什么、传了什么。
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+
+登录学校账号是很高的权限，所以我们不想只让你相信，而是让你**自己检查**。这一页教你三种办法，从最简单的开始。
+
+<Aside type="note" title="范围">
+这一页和仓库里的承诺只针对“连接学校”这一项功能：浏览器插件，以及 Android 应用里的同名功能。RUFREE 其他功能的数据处理见[隐私政策](https://rufree.app/privacy)。
+</Aside>
+
+## 它承诺什么
+
+- 只对多伦多大学的 ACORN 和 Quercus 发**只读（GET）**请求，读你自己的课表、考试时段、课程公告订阅链接、作业名称和截止时间，以及文件名带 syllabus、outline、schedule 的课程文件。
+- 不读成绩、缴费、私信和你交的作业。
+- 学校密码只输入在学校自己的页面，RUFREE 不读取、不保存、不上传，也不上传你在学校网站上的 cookie。
+- 你确认第一次导入之前，什么都不会上传。
+- 更新只改别的功能，不扩大读取范围。如果将来必须扩大，会先改隐私政策和公开代码，并重新征求你的同意。
+
+读取的全部路径就在一个文件里：[`extension/collect.js`](https://github.com/Dos7t3r/RUFREE-Connector/blob/main/extension/collect.js)，不到一百行。
+
+## 办法一：看活动记录（最简单）
+
+<Aside type="note" title="新版本起提供">
+活动记录页从下一个版本开始提供，当前商店里的插件 1.1.0 和 Android 1.7.4 还没有。旧版本请用办法二或办法三。
+</Aside>
+
+<Steps>
+
+1. 浏览器插件：点工具栏里的 RUFREE Connector 图标，选「活动记录」。Android：打开「学校同步」，在说明页或完成页点「活动记录」。
+2. 每一条都是它真实发出的请求：读取学校的哪些页面（同类请求合并并标出次数）、向 RUFREE 上传了什么。
+3. 拿这些路径和 `collect.js` 对照。你会发现不在清单里的路径一个也没有。
+
+</Steps>
+
+活动记录只保存在你自己的浏览器或手机里，只记路径、数量和大小，不记内容、文件名、订阅链接和登录信息。可以随时清空。
+
+## 办法二：把已安装的插件和公开代码对照
+
+公开仓库里有一个 `SHA256SUMS` 文件，列出了每个文件的校验值。已安装的插件文件在你电脑上，可以逐个比对。
+
+<Steps>
+
+1. 在 Edge 打开 `edge://extensions`，打开「开发人员模式」，找到 RUFREE Connector，记下它的 ID 和版本号。
+2. 在下表里找到那个版本对应的 tag，下载那个 tag 的 `SHA256SUMS`。
+3. 打开插件在你电脑上的文件夹：
+   - macOS：`~/Library/Application Support/Microsoft Edge/Default/Extensions/<ID>/<版本>_0/`
+   - Windows：`%LOCALAPPDATA%\Microsoft\Edge\User Data\Default\Extensions\<ID>\<版本>_0\`
+   - 如果你不是用默认的浏览器配置文件，把 `Default` 换成对应的文件夹。
+4. 在终端里运行（macOS / Linux；把路径换成上一步的文件夹）：
+
+   ```bash
+   grep '  extension/' SHA256SUMS | sed 's#  extension/#  #' > /tmp/connector.sums
+   cd "<插件文件夹>"
+   shasum -a 256 -c /tmp/connector.sums
+   ```
+
+</Steps>
+
+<Aside type="caution" title="两个正常的差异">
+浏览器会在插件文件夹里加一个 `_metadata` 目录，并且通常会在已安装的 `manifest.json` 里补上 `key` 等字段，所以这一个文件的校验会不一致，请打开它对照内容，其余文件应该全部显示 OK。
+</Aside>
+
+## 办法三：看它的网络请求
+
+浏览器自带的开发者工具能看到它发出的每一个请求，不依赖我们的活动记录。
+
+<Steps>
+
+1. 打开 `edge://extensions`，在 RUFREE Connector 一栏点「Service Worker」（检查视图），切到 **Network（网络）**。这里能看到向 RUFREE 的上传，应该只有 `web.rufree.app/api/connector/...`。
+2. 打开 ACORN 或 Quercus 的页面，按 F12，切到 Network。点插件的「现在同步」，这里能看到读取学校的请求，应该全是 GET，路径都在 `collect.js` 里。
+3. 同时留意：请求头里没有你的密码，上传的请求也不带学校的 cookie。
+
+</Steps>
+
+## Android 上怎么验证
+
+Android 应用的完整源码不公开，公开的是“学校连接”相关的部分，所以**不能从源码逐字节复现安装包**。这一点我们直说。在 Android 上可以：
+
+- 用活动记录看它真实发出的请求；
+- 读[公开的代码](https://github.com/Dos7t3r/RUFREE-Connector/tree/main/android/school-connect)：学校页面里只会在域名**完全等于** `q.utoronto.ca` 或 `acorn.utoronto.ca` 时才运行采集脚本，登录页在另一个域名，脚本不会在那里运行；应用没有向网页暴露任何原生接口；
+- 用你自己的抓包工具观察手机的网络流量。
+
+Android 上学校登录发生在应用内的网页里，技术上应用有能力读取网页里输入的内容，我们不会声称它“做不到”，只能说明代码里没有这样做，并且代码是公开的，你可以检查。如果你更放心用系统自带的浏览器，可以改用电脑上的插件，或手动导入。
+
+## 学校或安全问题
+
+学校的工作人员，或发现了安全、隐私问题，请写信到 [security@rufree.app](mailto:security@rufree.app)。请不要在公开的 issue 里附上验证码、订阅链接、令牌或个人课表。
