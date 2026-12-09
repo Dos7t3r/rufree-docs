@@ -1,0 +1,58 @@
+---
+title: 课表与日程
+description: Android 版课表页的两种看法、添加日程、课表版本和导入。
+---
+
+import PhoneShots from '@/components/PhoneShots.astro';
+import AppVersion from '@/components/AppVersion.astro';
+import schedule_day_zh from '@/assets/android/zh/schedule-day.webp';
+import schedule_grid_zh from '@/assets/android/zh/schedule-grid.webp';
+import add_event_zh from '@/assets/android/zh/add-event.webp';
+import versions_zh from '@/assets/android/zh/versions.webp';
+
+<AppVersion platform="android" version="1.7.4" lang="zh" />
+
+## 两种看法
+
+<PhoneShots items={[
+  { src: schedule_day_zh, caption: "按天列表", alt: "按天列表：当天的课和好友的课" },
+  { src: schedule_grid_zh, caption: "周视图", alt: "周视图：几位好友的课叠在同一个格子里" },
+]} />
+
+右上角第一个按钮在**按天列表**和**周视图**之间切换。
+
+- 按天列表按时间排下来，两节课之间如果大家都有空，会标出「大家都有空 · 几小时」。
+- 周视图的「日 / 五 / 周」决定一屏显示几天，左右滑动换天，上下滑动看一天里的不同时段。
+- 头像组显示正在叠加几位好友的课表，旁边的「几人有空」是此刻有空的人数。
+
+## 添加日程
+
+<PhoneShots items={[
+  { src: add_event_zh, caption: "添加日程", alt: "添加日程面板：标题、地点、起止时间和可见性" },
+]} />
+
+点右上角的「+」，填标题、地点和起止时间。最下面的**可见性**有三档：
+
+| 选项 | 好友看到什么 |
+| --- | --- |
+| 好友和群组 | 看到完整内容 |
+| 忙碌 | 只看到你这段时间「忙碌」 |
+| 仅自己 | 看不到 |
+
+这和网页版是同一套规则，细节见[可见性设置](/privacy/visibility/)。
+
+## 课表版本和导入
+
+<PhoneShots items={[
+  { src: versions_zh, caption: "我的 › 课表版本", alt: "课表版本页：同步、导入和版本列表" },
+]} />
+
+在 **我的 › 课表版本** 里：
+
+- **一键同步学校课表**：登录一次学校账号，把课表带进来。见[一键从学校导入](/start/school-import/)。
+- **导入 .ics 课表**：和网页版用同一套解析，重复课程也会展开。
+- **截图 / PDF 识图导入**：上传课表截图或 PDF，由 AI 识别，**核对后才会保存**。
+- **导出与订阅**：把课表导出，或生成自动更新的订阅链接，见[日历订阅链接](/social/calendar-links/)。
+- 下面的版本列表里，启用的那一版就是好友和课前通知使用的课表。
+
+版本的概念和网页版一致，见[版本与学期](/timetable/versions/)。

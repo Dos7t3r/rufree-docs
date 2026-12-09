@@ -1,0 +1,58 @@
+---
+title: Schedule and events
+description: The two views of the Android calendar, adding events, schedule versions and importing.
+---
+
+import PhoneShots from '@/components/PhoneShots.astro';
+import AppVersion from '@/components/AppVersion.astro';
+import schedule_day_en from '@/assets/android/en/schedule-day.webp';
+import schedule_grid_en from '@/assets/android/en/schedule-grid.webp';
+import add_event_en from '@/assets/android/en/add-event.webp';
+import versions_en from '@/assets/android/en/versions.webp';
+
+<AppVersion platform="android" version="1.7.4" lang="en" />
+
+## Two views
+
+<PhoneShots items={[
+  { src: schedule_day_en, caption: "Day list", alt: "Day list: the day's classes and friends' classes" },
+  { src: schedule_grid_en, caption: "Week grid", alt: "Week grid: several friends' classes in the same cells" },
+]} />
+
+The first button at the top right switches between the **day list** and the **week grid**.
+
+- The day list runs down the day in order. When everyone is free between two classes, it says "Everyone's free" with how long.
+- In the week grid, "Day / M–F / Week" sets how many days fit on screen. Swipe sideways to change day and up or down to see other hours.
+- The avatar group shows how many friends' schedules are layered on; "free" next to it is how many are free right now.
+
+## Adding an event
+
+<PhoneShots items={[
+  { src: add_event_en, caption: "Add event", alt: "Add event sheet: title, location, times and visibility" },
+]} />
+
+Tap "+" at the top right and fill in a title, location, and start and end times. **Visibility** at the bottom has three levels:
+
+| Option | What friends see |
+| --- | --- |
+| Friends & groups | The full event |
+| Busy | Only that you are "busy" |
+| Private | Nothing |
+
+These are the same rules as the web app; see [Visibility settings](/en/privacy/visibility/).
+
+## Schedule versions and importing
+
+<PhoneShots items={[
+  { src: versions_en, caption: "Me › Schedules", alt: "Schedules page: sync, import and the version list" },
+]} />
+
+Under **Me › Schedules**:
+
+- **Sync from school**: sign in to your school once and bring your timetable over. See [Import from your school](/en/start/school-import/).
+- **Import .ics schedule**: the same parser as the web app, repeating classes included.
+- **Import from screenshot / PDF**: upload a timetable screenshot or PDF and AI reads it; **nothing is saved until you check it**.
+- **Export & subscribe**: export your schedule or make an auto-updating subscription link; see [Calendar subscription links](/en/social/calendar-links/).
+- In the version list below, the active version is the schedule friends and next-class notifications use.
+
+Versions work as on the web; see [Versions and terms](/en/timetable/versions/).
