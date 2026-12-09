@@ -1,0 +1,73 @@
+---
+title: Scopes and data API
+description: The scopes you can ask for, the courses and app-data endpoints, and error codes.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Scopes
+
+| scope | What you get | Where |
+| --- | --- | --- |
+| `openid` | `sub`: the user's ID in your app | id_token, userinfo |
+| `profile` | `name`, `preferred_username`, `picture` | userinfo |
+| `school` | `institution_id`, `campus_id` | userinfo |
+| `courses:read` | Course codes, sections and terms the user imported. May be incomplete; no times, places or titles | `GET /courses` |
+| `appdata` | One JSON document of your own, up to 256 KB, invisible to other apps | `/appdata` |
+
+**Never available**: email, friends, chat, calendar events, exams, grades, the library. The consent page lists each item to the user, so ask only for what you use.
+
+## Data API
+
+Base URL `https://web.rufree.app/api/open/v1`. Send `Authorization: Bearer` with the access token on every request. The full description is in [openapi.yaml](https://web.rufree.app/developers/openapi.yaml). Limit: 120 requests per user per minute.
+
+### GET /courses
+
+Needs `courses:read`.
+
+```json
+{ "courses": [ { "code": "CSC148H5", "section": "LEC0101", "termId": "uoft-utm-2026-fall" } ] }
+```
+
+`section` and `termId` may be `null`. These are courses the user imported, not necessarily everything they take.
+
+### GET, PUT, DELETE /appdata
+
+Needs `appdata`. One JSON object (not an array) per user, versioned so two devices cannot silently overwrite each other.
+
+```http
+GET /appdata
+→ 200  ETag: "3"
+{ "data": { "plan": [] }, "version": 3, "updatedAt": "2026-12-08T12:00:00Z" }
+(no data yet: { "data": null, "version": 0, "updatedAt": null })
+
+PUT /appdata
+If-Match: "3"            // the version you read; "0" for the first write
+Content-Type: application/json
+{ "data": { "plan": ["CSC148H5"] } }
+→ 200  { "version": 4, "updatedAt": "..." }
+→ 412 version_conflict   // someone wrote in between: GET again, merge, retry
+→ 428 version_required   // If-Match missing
+→ 413 too_large          // over 256 KB
+
+DELETE /appdata → 200 { "ok": true }
+```
+
+On first sign-in, if the browser has local data and the cloud is empty, just upload it. If both have data, let the user choose.
+
+## Errors
+
+The data API always answers `{"error":{"code","message","requestId"}}`. Include the `requestId` when you contact us.
+
+| HTTP | code | What to do |
+| --- | --- | --- |
+| 401 | `invalid_token` | Refresh; if that fails too, send the user through sign-in again |
+| 403 | `insufficient_scope` | The token lacks this scope: your app is not registered for it |
+| 400 | `invalid_request` | Check the body: `data` must be an object |
+| 412 | `version_conflict` | Read again, merge, write again |
+| 428 | `version_required` | Send `If-Match` |
+| 413 | `too_large` | Data is over 256 KB |
+| 429 | `rate_limited` | Wait `Retry-After` seconds |
+| 503 | `unavailable` | Retry later |
+
+Errors during authorization and token exchange follow OAuth: `access_denied` (user declined), `invalid_grant` (code or refresh token used or expired), `invalid_client` (wrong secret).

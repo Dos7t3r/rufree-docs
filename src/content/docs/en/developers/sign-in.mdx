@@ -1,0 +1,116 @@
+---
+title: Sign-in and tokens
+description: The OpenID Connect flow, a complete Node example, and how long each token lives and how to renew it.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Sign in
+
+Every URL is in the discovery document, which libraries read automatically:
+
+```text
+https://auth.rufree.app/.well-known/openid-configuration
+```
+
+| Item | Value |
+| --- | --- |
+| issuer | `https://auth.rufree.app` |
+| authorization_endpoint | `https://auth.rufree.app/auth` |
+| token_endpoint | `https://auth.rufree.app/token` |
+| userinfo_endpoint | `https://auth.rufree.app/me` |
+| revocation_endpoint | `https://auth.rufree.app/token/revocation` |
+| jwks_uri | `https://auth.rufree.app/jwks` |
+| response_type | `code` |
+| PKCE | required, `S256` |
+| Client authentication | `client_secret_basic` |
+| id_token | ES256 |
+
+- Every authorization goes back to RUFREE to confirm who the user is, so nothing is silent. A user can also decline: you receive `error=access_denied`.
+- Banned accounts, and accounts waiting for deletion, cannot sign in.
+- Always send and check `state`. `sub` is the user's ID in your app only; another app gets a different one.
+- You do not need `offline_access`: a refresh token comes with every sign-in.
+
+## Full example
+
+Node 18+, no libraries. A minimal skeleton that shows the protocol itself. In production prefer a maintained OIDC library, which also validates the id_token for you.
+
+```js
+import { createHash, randomBytes } from "node:crypto";
+
+const ISSUER = "https://auth.rufree.app";
+const CLIENT_ID = process.env.RUFREE_CLIENT_ID;
+const CLIENT_SECRET = process.env.RUFREE_CLIENT_SECRET;
+const REDIRECT_URI = "https://your-app.example/callback"; // as registered
+
+const b64url = (buf) => Buffer.from(buf).toString("base64url");
+
+// Step 1: send the user to RUFREE. Keep `state` and `verifier` in a server-side session.
+export function startSignIn(session) {
+  session.state = b64url(randomBytes(16));
+  session.verifier = b64url(randomBytes(32));
+  const url = new URL(`${ISSUER}/auth`);
+  url.search = new URLSearchParams({
+    client_id: CLIENT_ID,
+    redirect_uri: REDIRECT_URI,
+    response_type: "code",
+    scope: "openid profile courses:read", // only what was approved for you
+    state: session.state,
+    code_challenge: b64url(createHash("sha256").update(session.verifier).digest()),
+    code_challenge_method: "S256",
+  });
+  return url.href; // redirect the browser here
+}
+
+const basic =
+  "Basic " +
+  Buffer.from(`${encodeURIComponent(CLIENT_ID)}:${encodeURIComponent(CLIENT_SECRET)}`).toString("base64");
+
+async function token(params) {
+  const res = await fetch(`${ISSUER}/token`, {
+    method: "POST",
+    headers: { authorization: basic, "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(params),
+  });
+  const body = await res.json();
+  if (!res.ok) throw new Error(`token endpoint: ${body.error}`);
+  return body; // { access_token, refresh_token, id_token, expires_in, ... }
+}
+
+// Step 2: the callback. Check state, then trade the code for tokens.
+export async function finishSignIn(query, session) {
+  if (query.error) throw new Error(query.error); // e.g. access_denied
+  if (!query.state || query.state !== session.state) throw new Error("state mismatch");
+  const tokens = await token({
+    grant_type: "authorization_code",
+    code: query.code,
+    redirect_uri: REDIRECT_URI,
+    code_verifier: session.verifier,
+  });
+  const me = await (
+    await fetch(`${ISSUER}/me`, { headers: { authorization: `Bearer ${tokens.access_token}` } })
+  ).json();
+  return { tokens, me }; // me.sub is the user's ID in your app
+}
+
+// Later: renew. Refresh tokens are single-use, so always store the new one.
+export const refresh = (refreshToken) =>
+  token({ grant_type: "refresh_token", refresh_token: refreshToken });
+```
+
+## Tokens
+
+| Token | Lifetime | Notes |
+| --- | --- | --- |
+| authorization code | 60 s | Single use |
+| access_token | 1 h | Opaque string (not a JWT), sent as `Authorization: Bearer` |
+| refresh_token | 30 d | **Rotated on every use**: store the new one. Reusing an old one ends the whole grant and the user must consent again |
+| id_token | 10 min | ES256-signed; keys at `/jwks` |
+
+<Aside type="caution">
+A refresh token works once. Store the new value right after a successful refresh; if two requests refresh at the same time, the later one uses the old value and ends the whole grant.
+</Aside>
+
+- Users can revoke you any time in RUFREE under Settings → Authorized apps. Tokens stop working at once and your next call gets `401 invalid_token`. Your stored app data is kept unless the user asks to delete it.
+- If we narrow your app's scopes, issued tokens are deleted and users must consent again.
+- When a user signs out of your site, revoke the refresh token at `/token/revocation`.

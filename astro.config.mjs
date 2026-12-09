@@ -120,9 +120,11 @@ export default defineConfig({
         },
         {
           label: "开发者",
-          translations: { en: "For developers" },
+          translations: { en: "Developers" },
           items: [
-            { label: "Sign in with RUFREE", link: "https://web.rufree.app/developers", attrs: { target: "_blank", rel: "noopener" }, translations: { en: "Sign in with RUFREE" }, badge: { text: "↗", variant: "note" } },
+            { slug: "developers", label: "用 RUFREE 登录：概览", translations: { en: "Sign in with RUFREE" } },
+            { slug: "developers/sign-in", label: "登录与令牌", translations: { en: "Sign-in and tokens" } },
+            { slug: "developers/api", label: "权限与数据接口", translations: { en: "Scopes and data API" } },
           ],
         },
       ],

@@ -1,0 +1,116 @@
+---
+title: 登录与令牌
+description: OpenID Connect 登录流程、完整 Node 示例，以及各种令牌的有效期和续期规则。
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## 登录
+
+所有地址都能从发现文档读到，库会自动处理：
+
+```text
+https://auth.rufree.app/.well-known/openid-configuration
+```
+
+| 项 | 值 |
+| --- | --- |
+| issuer | `https://auth.rufree.app` |
+| authorization_endpoint | `https://auth.rufree.app/auth` |
+| token_endpoint | `https://auth.rufree.app/token` |
+| userinfo_endpoint | `https://auth.rufree.app/me` |
+| revocation_endpoint | `https://auth.rufree.app/token/revocation` |
+| jwks_uri | `https://auth.rufree.app/jwks` |
+| response_type | `code` |
+| PKCE | 必须，`S256` |
+| 客户端认证 | `client_secret_basic` |
+| id_token | ES256 |
+
+- 用户每次授权都会回到 RUFREE 确认身份，不会静默通过；用户也可以点“不允许”，你会收到 `error=access_denied`。
+- 被封禁或正在注销的账号无法登录。
+- 总是带上并核对 `state`；`sub` 是用户在你的应用里的唯一编号，换一个应用就不同，无法互相对照。
+- 不需要 `offline_access`：登录成功后自动给续期令牌。
+
+## 完整示例
+
+Node 18+，不依赖任何库。下面是最小可运行的骨架，演示协议本身。正式项目建议用成熟的 OIDC 库，它们会替你校验 id_token。
+
+```js
+import { createHash, randomBytes } from "node:crypto";
+
+const ISSUER = "https://auth.rufree.app";
+const CLIENT_ID = process.env.RUFREE_CLIENT_ID;
+const CLIENT_SECRET = process.env.RUFREE_CLIENT_SECRET;
+const REDIRECT_URI = "https://your-app.example/callback"; // as registered
+
+const b64url = (buf) => Buffer.from(buf).toString("base64url");
+
+// Step 1: send the user to RUFREE. Keep `state` and `verifier` in a server-side session.
+export function startSignIn(session) {
+  session.state = b64url(randomBytes(16));
+  session.verifier = b64url(randomBytes(32));
+  const url = new URL(`${ISSUER}/auth`);
+  url.search = new URLSearchParams({
+    client_id: CLIENT_ID,
+    redirect_uri: REDIRECT_URI,
+    response_type: "code",
+    scope: "openid profile courses:read", // only what was approved for you
+    state: session.state,
+    code_challenge: b64url(createHash("sha256").update(session.verifier).digest()),
+    code_challenge_method: "S256",
+  });
+  return url.href; // redirect the browser here
+}
+
+const basic =
+  "Basic " +
+  Buffer.from(`${encodeURIComponent(CLIENT_ID)}:${encodeURIComponent(CLIENT_SECRET)}`).toString("base64");
+
+async function token(params) {
+  const res = await fetch(`${ISSUER}/token`, {
+    method: "POST",
+    headers: { authorization: basic, "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(params),
+  });
+  const body = await res.json();
+  if (!res.ok) throw new Error(`token endpoint: ${body.error}`);
+  return body; // { access_token, refresh_token, id_token, expires_in, ... }
+}
+
+// Step 2: the callback. Check state, then trade the code for tokens.
+export async function finishSignIn(query, session) {
+  if (query.error) throw new Error(query.error); // e.g. access_denied
+  if (!query.state || query.state !== session.state) throw new Error("state mismatch");
+  const tokens = await token({
+    grant_type: "authorization_code",
+    code: query.code,
+    redirect_uri: REDIRECT_URI,
+    code_verifier: session.verifier,
+  });
+  const me = await (
+    await fetch(`${ISSUER}/me`, { headers: { authorization: `Bearer ${tokens.access_token}` } })
+  ).json();
+  return { tokens, me }; // me.sub is the user's ID in your app
+}
+
+// Later: renew. Refresh tokens are single-use, so always store the new one.
+export const refresh = (refreshToken) =>
+  token({ grant_type: "refresh_token", refresh_token: refreshToken });
+```
+
+## 令牌
+
+| 令牌 | 有效期 | 说明 |
+| --- | --- | --- |
+| authorization code | 60 秒 | 只能用一次 |
+| access_token | 1 小时 | 不透明字符串（不是 JWT），放在 `Authorization: Bearer` 里 |
+| refresh_token | 30 天 | **每次续期都换新的**，必须保存新值。重复使用旧值会让整个授权作废，用户需要重新同意 |
+| id_token | 10 分钟 | ES256 签名，公钥见 `/jwks` |
+
+<Aside type="caution">
+refresh_token 只能用一次。续期成功后立刻保存新值；并发请求同时续期，会让后到的那个用到旧值，整个授权作废。
+</Aside>
+
+- 用户在 RUFREE 的“设置 → 授权应用”里随时可以撤销；撤销后令牌立即失效，你的下一次调用会收到 `401 invalid_token`。你保存的应用数据不会被删除，用户可另外要求删除。
+- 如果我们收窄了你应用的权限，已发出的令牌会被删除，用户需要重新同意。
+- 用户退出你的网站时，建议调用 `/token/revocation` 撤销续期令牌。
