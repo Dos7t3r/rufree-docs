@@ -108,6 +108,13 @@ export default defineConfig({
             { slug: "privacy/data", label: "数据与删除", translations: { en: "Your data" } },
           ],
         },
+        {
+          label: "开发者",
+          translations: { en: "For developers" },
+          items: [
+            { label: "Sign in with RUFREE", link: "https://web.rufree.app/developers", attrs: { target: "_blank", rel: "noopener" }, translations: { en: "Sign in with RUFREE" }, badge: { text: "↗", variant: "note" } },
+          ],
+        },
       ],
     }),
     sitemapAtRoot,
