@@ -1,0 +1,73 @@
+---
+title: 权限与数据接口
+description: 可申请的权限范围、课程与应用数据接口、错误码。
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## 权限（scope）
+
+| scope | 你能拿到什么 | 在哪里 |
+| --- | --- | --- |
+| `openid` | `sub`：用户在你应用里的唯一编号 | id_token、userinfo |
+| `profile` | 昵称 `name`、用户名 `preferred_username`、头像 `picture` | userinfo |
+| `school` | 学校与校区 ID：`institution_id`、`campus_id` | userinfo |
+| `courses:read` | 用户导入过的课程代码、班号、学期。可能不全；不含时间、地点、课程标题 | `GET /courses` |
+| `appdata` | 你自己的一份 JSON，最大 256 KB，别的应用看不到 | `/appdata` |
+
+**不开放**：邮箱、好友、聊天、日程、考试、成绩、资料库。授权页会逐项告诉用户你要什么，请只申请用得到的。
+
+## 数据接口
+
+基地址 `https://web.rufree.app/api/open/v1`。每个请求带 `Authorization: Bearer` 加访问令牌。完整描述见 [openapi.yaml](https://web.rufree.app/developers/openapi.yaml)。每位用户每分钟最多 120 次。
+
+### GET /courses
+
+需要 `courses:read`。
+
+```json
+{ "courses": [ { "code": "CSC148H5", "section": "LEC0101", "termId": "uoft-utm-2026-fall" } ] }
+```
+
+`section` 和 `termId` 可能是 `null`。这是用户导入过的课程，不一定是他们修的全部课。
+
+### GET、PUT、DELETE /appdata
+
+需要 `appdata`。每位用户一份 JSON 对象（不是数组），带版本号，防止两台设备互相覆盖。
+
+```http
+GET /appdata
+→ 200  ETag: "3"
+{ "data": { "plan": [] }, "version": 3, "updatedAt": "2026-12-08T12:00:00Z" }
+(no data yet: { "data": null, "version": 0, "updatedAt": null })
+
+PUT /appdata
+If-Match: "3"            // the version you read; "0" for the first write
+Content-Type: application/json
+{ "data": { "plan": ["CSC148H5"] } }
+→ 200  { "version": 4, "updatedAt": "..." }
+→ 412 version_conflict   // someone wrote in between: GET again, merge, retry
+→ 428 version_required   // If-Match missing
+→ 413 too_large          // over 256 KB
+
+DELETE /appdata → 200 { "ok": true }
+```
+
+首次登录时，如果浏览器里已有本地数据而云端为空，可以直接上传；两边都有时让用户选择保留哪一份。
+
+## 错误
+
+数据接口统一返回 `{"error":{"code","message","requestId"}}`。联系我们时请附上 `requestId`。
+
+| HTTP | code | 怎么处理 |
+| --- | --- | --- |
+| 401 | `invalid_token` | 先用续期令牌换新的；续期也失败就让用户重新登录 |
+| 403 | `insufficient_scope` | 令牌没有这项权限：你的应用没有登记它 |
+| 400 | `invalid_request` | 检查请求体：`data` 必须是对象 |
+| 412 | `version_conflict` | 重新读取、合并、再写 |
+| 428 | `version_required` | 带上 `If-Match` |
+| 413 | `too_large` | 数据超过 256 KB |
+| 429 | `rate_limited` | 按响应头 `Retry-After` 等待（秒） |
+| 503 | `unavailable` | 稍后重试 |
+
+授权和换令牌阶段的错误遵循 OAuth 标准：`access_denied`（用户拒绝）、`invalid_grant`（授权码或续期令牌已用过或过期）、`invalid_client`（密钥不对）。

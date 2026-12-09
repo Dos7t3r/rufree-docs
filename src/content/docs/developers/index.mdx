@@ -1,0 +1,68 @@
+---
+title: 开发者：用 RUFREE 登录
+description: 让用户用 RUFREE 账号登录你的网站，并在同意后读取少量资料。标准 OpenID Connect。
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+让用户用 RUFREE 账号登录你的网站。用户同意后，你可以读取他们的昵称、学校、导入过的课程代码，并为每位用户保存一份你自己的数据。标准 OpenID Connect，用任何现成的 OIDC 库就能接。
+
+- 协议：授权码 + PKCE（S256）
+- 需要服务端：纯前端应用暂不支持
+- issuer：`https://auth.rufree.app`
+- 接口描述文件：[openapi.yaml](https://web.rufree.app/developers/openapi.yaml)
+
+<Steps>
+
+1. **申请**：把资料发给我们，拿到 `client_id` 和 `client_secret`。
+2. **登录**：把用户送到 RUFREE，他们看到授权页并同意。见[登录与令牌](/developers/sign-in/)。
+3. **换令牌**：你的服务器用授权码换访问令牌。
+4. **读写数据**：带着令牌读课程、存你的数据。见[权限与数据接口](/developers/api/)。
+
+</Steps>
+
+## 申请接入
+
+目前由 RUFREE 团队人工审核登记，没有自助注册。发邮件到 [contact@rufree.app](mailto:contact@rufree.app)，写明：
+
+| 内容 | 要求 |
+| --- | --- |
+| 应用名、简介 | 名称 1–60 字，简介最多 200 字；用户在授权页看到 |
+| 主页、隐私政策 | https 网址；隐私政策要写清你保存哪些数据、用来做什么 |
+| 图标 | 可选，https 网址 |
+| 回调地址 | 1–5 个 https 网址，不带 `#`，必须在**同一个域名**下（用户编号和域名绑定）。测试环境请另外登记一个应用 |
+| 需要的权限 | 见[权限](/developers/api/#权限scope)，只申请用得到的，并说明理由 |
+
+审核通过后你会拿到 `client_id` 和 `client_secret`。密钥只显示一次，请放进服务器的环境变量。
+
+<Aside type="caution" title="必须有自己的后端">
+密钥和令牌不能出现在浏览器代码、手机 App 或代码仓库里。纯前端应用暂不支持。
+</Aside>
+
+## 规则
+
+- 只把数据用于你在授权页和隐私政策里向用户说明的目的。
+- 不出售、不用于广告，不与第三方共享。
+- 不要把不同用户的数据混在一起展示，不要用 `sub` 去关联别的网站上的用户。
+- 用户要求删除时，及时删除你保存的他们的数据。
+- 发现令牌或密钥泄露，立即联系我们；我们可以马上换密钥并撤销已发出的令牌。
+- 我们可以暂停违反规则的应用。
+
+完整条款见[服务条款](https://rufree.app/terms)与[隐私政策](https://rufree.app/privacy)。
+
+## 上线前检查
+
+- [ ] `client_secret` 只在服务器环境变量里，不在前端代码和仓库里
+- [ ] 回调里校验了 `state`，用了 PKCE
+- [ ] 每次续期都保存了新的 refresh_token
+- [ ] 遇到 `401` 会先续期，再不行才让用户重新登录
+- [ ] `PUT /appdata` 处理了 `412`（重新读取、合并）
+- [ ] 用户点“不允许”时有友好的提示，而不是报错页
+- [ ] 隐私政策写明了你保存什么、怎么删除
+- [ ] 测试环境用另一个应用登记，没有共用密钥
+
+## AI 连接（ChatGPT、Claude）
+
+RUFREE 还提供一个只读的 MCP 服务，让成员把自己的课表、考试和作业接入 ChatGPT 或 Claude。这是固定登记的专用连接，不对第三方开放，也不能通过本页的流程申请。成员的使用说明见[使用手册](/)。
+
+没有找到答案？写信给 [contact@rufree.app](mailto:contact@rufree.app)。服务状态：[status.rufree.app](https://status.rufree.app)。

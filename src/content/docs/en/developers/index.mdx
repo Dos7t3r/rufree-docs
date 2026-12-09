@@ -1,0 +1,68 @@
+---
+title: "Developers: Sign in with RUFREE"
+description: Let people sign in to your site with their RUFREE account and, with consent, read a little profile data. Standard OpenID Connect.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Let people sign in to your site with their RUFREE account. With their consent you can read their name, school and the course codes they imported, and keep one JSON document of your own per user. It is standard OpenID Connect: any off-the-shelf OIDC library works.
+
+- Protocol: authorization code + PKCE (S256)
+- Server-side only: frontend-only apps are not supported yet
+- issuer: `https://auth.rufree.app`
+- API description: [openapi.yaml](https://web.rufree.app/developers/openapi.yaml)
+
+<Steps>
+
+1. **Register**: send us your details and get a `client_id` and `client_secret`.
+2. **Sign in**: redirect the user to RUFREE; they review and allow. See [Sign-in and tokens](/en/developers/sign-in/).
+3. **Exchange**: your server trades the code for tokens.
+4. **Call the API**: use the token to read courses and store your data. See [Scopes and data API](/en/developers/api/).
+
+</Steps>
+
+## Register your app
+
+Apps are registered by hand by the RUFREE team; there is no self-service sign-up yet. Email [contact@rufree.app](mailto:contact@rufree.app) with:
+
+| What | Requirement |
+| --- | --- |
+| Name, description | Name 1–60 characters, description up to 200; users see both on the consent page |
+| Homepage, privacy policy | https URLs. The policy must say what you store and why |
+| Icon | Optional, https URL |
+| Redirect URIs | 1–5 https URLs without `#`, all on the **same host** (user IDs are tied to it). Register staging as a separate app |
+| Scopes | See [scopes](/en/developers/api/#scopes). Ask only for what you use, and say why |
+
+After approval you receive a `client_id` and a `client_secret`. The secret is shown once; keep it in your server's environment.
+
+<Aside type="caution" title="You need a backend">
+The secret and tokens must never reach browser code, a mobile app or a repository. Frontend-only apps are not supported yet.
+</Aside>
+
+## Rules
+
+- Use data only for the purposes you told users on the consent page and in your privacy policy.
+- Do not sell it, use it for advertising, or share it with third parties.
+- Never show one user's data to another, and never use `sub` to link users across sites.
+- Delete a user's data promptly when they ask.
+- If a token or secret leaks, contact us at once; we can rotate the secret and revoke issued tokens.
+- We may suspend apps that break these rules.
+
+See the [Terms](https://rufree.app/terms) and [Privacy Policy](https://rufree.app/privacy).
+
+## Go-live checklist
+
+- [ ] `client_secret` lives only in server environment variables, not in frontend code or git
+- [ ] The callback checks `state` and PKCE is used
+- [ ] Every refresh stores the new refresh_token
+- [ ] A `401` triggers a refresh first, then re-sign-in
+- [ ] `PUT /appdata` handles `412` (read, merge, retry)
+- [ ] Declining on the consent page shows a friendly message, not an error page
+- [ ] Your privacy policy says what you store and how to delete it
+- [ ] Staging is a separate registered app with its own secret
+
+## AI assistants (ChatGPT, Claude)
+
+RUFREE also runs a read-only MCP server that lets members connect their timetable, exams and coursework to ChatGPT or Claude. It is a fixed, dedicated connection: it is not open to third parties and cannot be requested through this guide. Member instructions are in the [user guide](/en/).
+
+Missing something? Write to [contact@rufree.app](mailto:contact@rufree.app). Status: [status.rufree.app](https://status.rufree.app).
