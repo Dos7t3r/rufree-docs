@@ -41,6 +41,7 @@ export default defineConfig({
       // Our own 404 content lives in src/content/docs/404.md and en/404.md.
       disable404Route: true,
       head: [{ tag: "script", attrs: { type: "module", src: "/lightbox.js" } }],
+      routeMiddleware: "./src/routeData.ts",
       customCss: ["./src/styles/custom.css"],
       editLink: { baseUrl: "https://github.com/Dos7t3r/rufree-docs/edit/main/" },
       sidebar: [
