@@ -44,12 +44,22 @@ export const onRequest = defineRouteMiddleware((context) => {
   const devGroup = sidebar.find(isDevGroup);
   if (!devGroup) return;
 
-  const link = (label: string, href: string): Entry => ({ type: "link", label, href, isCurrent: false, badge: undefined, attrs: {} });
+  const link = (label: string, href: string): (typeof route.sidebar)[number] => ({ type: "link", label, href, isCurrent: false, badge: undefined, attrs: {} });
   const devHome = en ? "/en/developers/" : "/developers/";
 
   route.sidebar = (onDevPage
     ? [link(`← ${t.toGuide}`, guideHome), { ...devGroup, label: t.dev, collapsed: false }]
     : [...sidebar.filter((e) => e !== devGroup), link(`${t.toDev} →`, devHome)]) as unknown as typeof route.sidebar;
+
+  // The splash pages have their own links. Keep external destinations out of pagination.
+  if (route.hasSidebar) {
+    const site = en ? "https://rufree.app/" : "https://rufree.app/zh";
+    const features = en ? "https://rufree.app/features" : "https://rufree.app/zh/features";
+    route.sidebar.push(
+      link(en ? "RUFREE website ↗" : "RUFREE 官网 ↗", site),
+      link(en ? "Explore features ↗" : "功能介绍 ↗", features),
+    );
+  }
 
   // Previous/next must stay inside the book being read.
   const { prev, next } = route.pagination;
