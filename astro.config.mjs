@@ -40,7 +40,11 @@ export default defineConfig({
       lastUpdated: true,
       // Our own 404 content lives in src/content/docs/404.md and en/404.md.
       disable404Route: true,
-      head: [{ tag: "script", attrs: { type: "module", src: "/lightbox.js" } }],
+      head: [
+        // Opt in before the external stylesheet loads, including on a cold navigation.
+        { tag: "style", content: "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }" },
+        { tag: "script", attrs: { type: "module", src: "/lightbox.js" } },
+      ],
       routeMiddleware: "./src/routeData.ts",
       customCss: ["./src/styles/custom.css"],
       editLink: { baseUrl: "https://github.com/Dos7t3r/rufree-docs/edit/main/" },

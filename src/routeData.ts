@@ -21,6 +21,23 @@ const TEXT = {
 export const onRequest = defineRouteMiddleware((context) => {
   const route = context.locals.starlightRoute;
   const en = route.locale === "en";
+  const guideHome = en ? "/en/" : "/";
+  route.siteTitleHref = guideHome;
+  if (route.id === "404" || route.id === "en/404") {
+    // Cloudflare also exposes the localized error document as a standalone HTML page.
+    route.head = route.head.filter(({ tag, attrs }) =>
+      !(tag === "link" && (attrs?.rel === "canonical" || attrs?.rel === "alternate")) &&
+      !(tag === "meta" && attrs?.property === "og:url")
+    );
+  } else if (context.site) {
+    const home = context.url.pathname === guideHome;
+    const image = home ? `/hero/${en ? "en" : "zh"}/1.webp` : "/icon-192.png";
+    route.head.push({ tag: "meta", attrs: { property: "og:image", content: new URL(image, context.site).href } });
+    if (!home) {
+      const card = route.head.find(({ tag, attrs }) => tag === "meta" && attrs?.name === "twitter:card");
+      if (card?.attrs) card.attrs.content = "summary";
+    }
+  }
   const t = en ? TEXT.en : TEXT.zh;
   const onDevPage = isDevHref(context.url.pathname);
   const sidebar = route.sidebar as unknown as Entry[];
@@ -28,7 +45,6 @@ export const onRequest = defineRouteMiddleware((context) => {
   if (!devGroup) return;
 
   const link = (label: string, href: string): Entry => ({ type: "link", label, href, isCurrent: false, badge: undefined, attrs: {} });
-  const guideHome = en ? "/en/" : "/";
   const devHome = en ? "/en/developers/" : "/developers/";
 
   route.sidebar = (onDevPage

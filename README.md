@@ -10,6 +10,7 @@
 npm install
 npm run dev      # http://localhost:4321
 npm run build    # 输出到 dist/
+node scripts/check-seo.mjs  # 检查中英文网址、站点地图、标题和内部链接
 npm run preview  # 预览构建结果（搜索功能只在构建后可用）
 ```
 

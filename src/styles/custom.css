@@ -125,14 +125,22 @@ site-search button { border-radius: 999px !important; background: var(--rf-glass
   html:not([data-has-sidebar]) .header .right-group { display: flex; justify-content: flex-end; }
   html:not([data-has-sidebar]) .header .right-group :is(starlight-theme-select, .social-icons) { display: none; }
 }
+/* Leave the language switch room without clipping the translated brand. */
+@media (max-width: 29rem) {
+  html:not([data-has-sidebar]) .site-title { gap: .5rem; font-size: .8rem; line-height: 1.25; white-space: normal; word-break: keep-all; }
+}
+@media (max-width: 22rem) {
+  html:not([data-has-sidebar]) .site-title img { display: none; }
+}
 /* title first on phones, picture after the buttons */
 @media (max-width: 49.99rem) { .hero > .hero-html { order: 2; } }
 @media (min-width: 50rem) {
   .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
 }
 .card { position: relative; }
-.card .body a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
-.card .body a:focus-visible::after { outline: 2px solid var(--sl-color-accent); }
+/* A card with two destinations needs independent click targets. */
+.card .body a:only-of-type::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.card .body a:only-of-type:focus-visible::after { outline: 2px solid var(--sl-color-accent); }
 
 /* screenshot lightbox (element is created by Shot.astro) */
 .shot-lightbox { margin: auto; max-width: 96vw; max-height: 94vh; padding: 0; border: 0; background: transparent; overflow: auto; cursor: zoom-out; }
@@ -151,8 +159,6 @@ site-search dialog::backdrop { backdrop-filter: blur(8px); }
 /* motion: everything below is skipped when the system asks for less movement.
    Entrances use `translate`/`scale` so hover `transform`s keep working. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-
   @keyframes rf-rise { from { opacity: 0; translate: 0 18px; } }
   @keyframes rf-pop { from { opacity: 0; scale: .94; } }
   @keyframes rf-drift { to { transform: translate3d(2.5rem, 1.5rem, 0) scale(1.08); } }
