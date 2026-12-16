@@ -38,10 +38,19 @@ for (const { pathname, href } of pages) {
   const image = new URL(head.match(/property="og:image" content="([^"]+)"/)?.[1]);
   assert.equal(image.origin, origin);
   assert.ok(existsSync(new URL(image.pathname.slice(1), dist)), href);
+  // Both home pages and the article navigation should link to the same-language public site.
+  const destinations = en
+    ? ["https://rufree.app/", "https://rufree.app/features"]
+    : ["https://rufree.app/zh", "https://rufree.app/zh/features"];
+  const publicLinks = [];
   for (const [, link] of html.matchAll(/<a\s[^>]*?href="([^"]+)"/g)) {
     const target = new URL(link, href);
+    if (target.origin === "https://rufree.app" && ["/", "/zh", "/features", "/zh/features"].includes(target.pathname)) {
+      publicLinks.push(link);
+    }
     if (target.origin === origin) assert.ok(urls.has(origin + target.pathname), href + " → " + link);
   }
+  assert.deepEqual(publicLinks.sort(), destinations.sort(), href);
 }
 for (const file of ["404.html", "en/404/index.html"]) {
   assert.match(read(file), /name="robots" content="noindex"/);
