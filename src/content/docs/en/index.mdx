@@ -3,6 +3,12 @@ title: RUFREE Docs
 description: How RUFREE works — importing your timetable, subscribing to course feeds, sharing free time with classmates, and what each feature reveals.
 template: splash
 head:
+  - tag: title
+    content: RUFREE Docs · Timetables, course feeds and shared free time
+  - tag: meta
+    attrs:
+      property: og:type
+      content: website
   - tag: script
     attrs:
       type: module
@@ -26,7 +32,7 @@ import { Badge, Card, CardGrid } from '@astrojs/starlight/components';
 
 <div class="rf-featured">
 <Card title="Import from your school" icon="rocket">
-  <Badge text="Beta" variant="note" /> Sign in once and bring over your timetable, announcements and syllabi. See [how it works](/en/start/school-import/).
+  <Badge text="Beta" variant="note" /> Sign in once and bring over your timetable, announcements and syllabi. See [how to import from ACORN and Quercus](/en/start/school-import/).
 </Card>
 </div>
 
@@ -48,6 +54,12 @@ import { Badge, Card, CardGrid } from '@astrojs/starlight/components';
   <Card title="Assistant never edits your calendar" icon="approve-check">
     A syllabus produces a **draft**. Nothing reaches your calendar until you approve
     it item by item. See [Reviewing drafts](/en/assistant/review/).
+  </Card>
+  <Card title="Find time together" icon="comment">
+    [Compare free time in a group](/en/social/groups/), then [invite friends to meet](/en/social/meetups/) when everyone is available.
+  </Card>
+  <Card title="Study with friends" icon="open-book">
+    [Create a study room](/en/study/rooms/), choose a Pomodoro timer and invite friends to join you.
   </Card>
 </CardGrid>
 

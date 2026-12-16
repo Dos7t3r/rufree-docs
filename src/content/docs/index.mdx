@@ -3,6 +3,12 @@ title: RUFREE 使用手册
 description: RUFREE 的功能说明：导入课表、订阅课程通知、与同学共享空闲时间，以及这些功能各自会公开什么。
 template: splash
 head:
+  - tag: title
+    content: RUFREE 使用手册 · 导入课表、订阅课程通知和查找共同空闲
+  - tag: meta
+    attrs:
+      property: og:type
+      content: website
   - tag: script
     attrs:
       type: module
@@ -17,7 +23,7 @@ hero:
       icon: right-arrow
       variant: primary
     - text: 打开 RUFREE
-      link: https://rufree.app
+      link: https://rufree.app/zh
       icon: external
       variant: minimal
 ---
@@ -26,7 +32,7 @@ import { Badge, Card, CardGrid } from '@astrojs/starlight/components';
 
 <div class="rf-featured">
 <Card title="一键从学校导入" icon="rocket">
-  <Badge text="Beta" variant="note" /> 登录一次学校账号，课表、课程公告和 syllabus 一次带进来。见[怎么用](/start/school-import/)。
+  <Badge text="Beta" variant="note" /> 登录一次学校账号，课表、课程公告和 syllabus 一次带进来。见[从 ACORN 和 Quercus 导入的步骤](/start/school-import/)。
 </Card>
 </div>
 
@@ -42,6 +48,12 @@ import { Badge, Card, CardGrid } from '@astrojs/starlight/components';
   </Card>
   <Card title="Assistant 不会直接改你的日历" icon="approve-check">
     上传 syllabus 后它生成的是**草稿**，需要你逐条审核后才会写入。见[审核草稿](/assistant/review/)。
+  </Card>
+  <Card title="找共同空闲" icon="comment">
+    先在[群组里对比空闲时间](/social/groups/)，再挑一个大家都有空的时段[发出邀约](/social/meetups/)。
+  </Card>
+  <Card title="一起自习" icon="open-book">
+    [创建自习室](/study/rooms/)，设好番茄钟，邀请好友一起学习。
   </Card>
 </CardGrid>
 
