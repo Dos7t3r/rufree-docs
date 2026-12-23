@@ -1,30 +1,48 @@
 ---
 title: Course search and connections
-description: Find a UTM course, follow its prerequisites and see which courses might come next.
+description: Find a UTM course, follow its prerequisites and see what you could take next.
 ---
+
+import Shot from '@/components/Shot.astro';
+import searchImg from '@/assets/planning-search-en.png';
+import courseImg from '@/assets/planning-course-en.png';
+import exampleImg from '@/assets/planning-example-en.png';
+import signinImg from '@/assets/planning-signin-en.png';
 
 What could you take after a course you like? Open [Courses](https://web.rufree.app/utm/explore?lang=en) on the web and enter a code such as `CSC207`, an English title or a program name. If you only know the subject, choose **Subjects**.
 
-## Read the course connections
+<Shot id="planning-search-01" src={searchImg} caption="The search page with prerequisite chains behind it" alt="The search page with prerequisite chains behind it" />
 
-Open a search result and find your course in the graph.
+- The small label above the title rotates through facts about the data: the calendar edition, how many courses and programs it covers, and when it was collected and checked.
+- The lines that slowly connect in the background are real prerequisite links from the calendar. When you're signed in, your timetable courses light up first and the program in your plan is shown.
 
-- **Before** shows courses mentioned in its prerequisites. Under **Any one of these**, check how many courses make up each option. One option might require two courses together.
-- **Leads to** shows courses that mention this one in their prerequisites. Select a card to follow the path and check the next course's conditions.
+## Read one course
 
-A line means the calendar mentions a code. Even when no codes appear, you may need credits or permission. Check **Calendar wording** for minimum marks, **Corequisites** and **Exclusions**, then follow **Source** to the university page.
+Open a search result, or select any course card.
 
-Choose **Favorite** to come back later. To try a course in a term, choose **Add to plan**, then **See plan**. If you've passed it, choose **I’ve taken this**.
+<Shot id="planning-course-01" src={courseImg} caption="A course page: what comes before and what it leads to" alt="A course page: what comes before and what it leads to" />
 
-## Find your next course
+- **Before** shows the courses named in its prerequisites. Under **Any one of these**, check how many courses make up each option.
+- **Leads to** shows the courses that name this one. Select a card to keep following the path.
+- In the middle you can add it to your plan, pick a term, choose **See plan**, mark **I've taken this**, favorite it or copy its link.
+- Below are **Exclusions**, **Corequisites** and **Read the calendar**.
 
-Sign in and add courses to [My plan](/en/planning/plan/) or [import taken courses](/en/planning/import/). Return to **Courses**. Under **What you can take next**, switch between **Open to you**, **After this term**, **To check** and **Missing**. If a mark or departmental permission needs checking, read the original requirement.
+A line means the calendar mentions a code, not that every course listed is required.
 
-## Preview of the upcoming search page
+## What you can take next
 
-These changes are not live yet.
+Signed out, the page shows an **Example** further down: a made-up student has passed a few courses, so here is what they could take now and what that leads to. Switch between Computer Science, Psychology and Biology. The example uses nobody's record.
 
-- Lines behind the search box will trace prerequisite chains. When you're signed in, the background will highlight courses from your timetable first and show the program you picked in your plan.
-- When you're signed out, **What you can take next** will carry an **Example** label. Switch programs to see what a fictional student has passed and what they could take next. The example uses a sample record.
+<Shot id="planning-example-01" src={exampleImg} caption="The example signed-out visitors see" alt="The example signed-out visitors see" />
+
+Signed in, this section is worked out from your own record and split into **Open to you**, **After this term**, **To check** and **Missing**. Add courses to [My plan](/en/planning/plan/) or [import taken courses](/en/planning/import/) first.
+
+Some prerequisite lines are too complex for the parser. Where AI has read one and an admin has reviewed it, the page says **Prerequisite read by AI and reviewed by an admin** and shows the official line. Otherwise you get the official line to check yourself.
+
+## Sign in without leaving
+
+Choose **Sign in** at the top right and a window opens over the page. On a computer it shows a moving code: open RUFREE on your phone, tap **Scan**, point it at the code and tap **Allow**. You can use email instead.
+
+<Shot id="planning-signin-01" src={signinImg} caption="Signing in from the search page" alt="Signing in from the search page" />
 
 The planner covers UTM only. Connections and suggestions come from the public academic calendar and are **unverified**. Check that the course runs that term and has space. Enrol in ACORN.
