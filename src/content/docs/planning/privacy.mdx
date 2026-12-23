@@ -3,6 +3,9 @@ title: 选课数据与隐私
 description: 区分浏览器草稿、修课记录、学位评估和云端总评，了解各自的保存位置和删除方式。
 ---
 
+import Shot from '@/components/Shot.astro';
+import sharingImg from '@/assets/planning-sharing-zh.png';
+
 在网页版[我的计划](https://web.rufree.app/utm/plan?lang=zh)里，先看保存状态。**仅存于此浏览器**表示访客草稿保存在当前浏览器里。若在 web.rufree.app 和 course.rufree.app 之间切换，请回到创建草稿的网站查看。登录后点**导入到账号**会保留账号已有计划，保存成功后移除这份本机草稿。换设备前，确认页面显示**已同步至账号**。
 
 ## ACORN 修课记录
@@ -34,3 +37,5 @@ description: 区分浏览器草稿、修课记录、学位评估和云端总评�
 这两项计划权限都不提供已修清单、修课档案、成绩、例外或本人确认。试排中与导入记录课号和学期都相同的课程也会隐藏。
 
 UTM 规划依据公开校历和你的记录，结果和 GPA 估算均**未核实**。请到 ACORN 核对成绩和正式选课。
+
+<Shot id="planning-sharing-01" src={sharingImg} caption="两个读取开关：站内助手和已连接的外部应用" alt="两个读取开关：站内助手和已连接的外部应用" />
