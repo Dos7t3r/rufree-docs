@@ -79,6 +79,16 @@ export default defineConfig({
           ],
         },
         {
+          label: "选课规划",
+          translations: { en: "Course planning" },
+          items: [
+            { slug: "planning/search", label: "查课与课程关系图", translations: { en: "Course search and connections" } },
+            { slug: "planning/plan", label: "专业与我的计划", translations: { en: "Programs and My plan" } },
+            { slug: "planning/import", label: "导入修过的课", translations: { en: "Import taken courses" } },
+            { slug: "planning/privacy", label: "选课数据与隐私", translations: { en: "Planning data and privacy" } },
+          ],
+        },
+        {
           label: "课程通知与考试",
           translations: { en: "Course feeds and exams" },
           items: [
@@ -93,6 +103,7 @@ export default defineConfig({
           items: [
             { slug: "assistant/syllabus", label: "上传 syllabus", translations: { en: "Uploading a syllabus" } },
             { slug: "assistant/review", label: "审核草稿", translations: { en: "Reviewing drafts" } },
+            { slug: "assistant/connections", label: "连接 ChatGPT 或 Claude", translations: { en: "Connect ChatGPT or Claude" } },
             { slug: "assistant/materials", label: "课程资料库", translations: { en: "Course materials" } },
           ],
         },

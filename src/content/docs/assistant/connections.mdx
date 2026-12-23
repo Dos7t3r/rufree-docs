@@ -1,0 +1,27 @@
+---
+title: 连接 ChatGPT 或 Claude
+description: 在 RUFREE 选择每个 AI 可以读取的内容，检查连接状态，随时撤销访问。
+---
+
+连接后，可以问「我今天有什么课？」。连接只读，不能改动 RUFREE 数据，也看不到好友和聊天。读取的内容会交给相应服务商处理，ChatGPT 对应 OpenAI，Claude 对应 Anthropic。请只授权这次需要的内容。
+
+## 从网页版连接
+
+登录 RUFREE，打开下面对应的连接页。如果页面提示账号尚未开放，就暂时无法使用该连接。
+
+- [ChatGPT](https://web.rufree.app/connect-ai?ai=chatgpt) 需要账号有添加自定义 MCP 服务器的选项。在第一步点**复制**，把引导文字发给 ChatGPT，按引导操作。
+- [Claude](https://web.rufree.app/connect-ai?ai=claude) 页面提供服务器地址。点**复制**，在 Claude 的 **Settings → Connectors** 选 **Add custom connector**，名称填 `RUFREE`，粘贴地址，高级设置留空，点 **Connect**。
+
+回到 RUFREE 授权页，核对应用名，选择允许读取的项目，再同意连接。新开对话试问今天的课。Android 1.9.2 和 Windows 0.3.0 也可以从**扩展中心 → 发现扩展**打开相应的连接说明。
+
+## 选哪些权限？
+
+- 只想问上课时间，可以选**课表和日程**。**考试、作业和待办**可能包含地点和备注，**课程公告**包括同学共享的订阅。
+- **成绩计划**、**课程大纲要点**默认关闭。**ACORN 已揭晓总评**、**GPA 和学业统计**、**历史分析报告摘要**也默认关闭，三项分别授权。总评只含已揭晓的 ACORN 导入成绩。统计和报告还会计入手填记录，样本少时可能推知分数。
+- 查 UTM 公开课程和专业无需分享个人计划。如果页面提供**UTM 当前试排**，还需开启[计划共享](/planning/privacy/)才能读到当前目标、入专业年份、试排课号和学期。这项权限不含已修记录、成绩或课表。
+
+## 更改或断开
+
+在[设置 → 授权应用](https://web.rufree.app/settings?section=apps)里分别检查 ChatGPT 和 Claude。改动会在下次调用时生效。看到工具名称也可能没有读取权限，可以请 AI 调用 `get_connection_status` 核对权限和同步状态。
+
+要断开，找到对应应用，点**撤销访问**，再点**确认撤销**。AI 回答可能有误，未核实的日期请以学校通知为准。正式选课在 ACORN 完成。

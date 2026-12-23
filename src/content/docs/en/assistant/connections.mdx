@@ -1,0 +1,27 @@
+---
+title: Connect ChatGPT or Claude
+description: Choose what each AI can read from RUFREE, check a connection and revoke access.
+---
+
+Once connected, try asking “What classes do I have today?” The connection is read-only. It cannot change RUFREE data or see friends or messages. The provider receives what the connection reads. That's OpenAI for ChatGPT and Anthropic for Claude. Allow only what you need.
+
+## Connect on the web
+
+Sign in to RUFREE and open the connection page below. If the page says access hasn't opened to your account, that connection is unavailable for now.
+
+- [ChatGPT](https://web.rufree.app/connect-ai?ai=chatgpt) requires the option to add a custom MCP server. Choose **Copy** in the first step, send the setup text to ChatGPT and follow the instructions.
+- [Claude](https://web.rufree.app/connect-ai?ai=claude) needs the server address on the page. Choose **Copy**. In Claude, open **Settings → Connectors**, choose **Add custom connector**, name it `RUFREE` and paste the address. Leave advanced settings empty and choose **Connect**.
+
+On the RUFREE consent page, check the app name and choose what to share before allowing access. Ask about today's classes in a new chat. On Android 1.9.2 and Windows 0.3.0, you can also find connection instructions under **Extensions → Discover**.
+
+## Which permissions do I need?
+
+- To ask about class times, choose **Timetable and events**. **Exams, coursework and tasks** can include locations and notes. **Course announcements** includes feeds shared by classmates.
+- **Grade plans** and **Syllabus notes** are off by default. **Revealed ACORN results**, **GPA and academic statistics** and **Academic report summaries** have separate switches, also off by default. Results include only revealed ACORN imports. Statistics and reports include manual entries too. A small sample can give away a mark.
+- Looking up public UTM courses and programs doesn't require sharing a personal plan. If **UTM draft plan** is available, reading your target, program entry year, planned codes and terms also requires [plan sharing](/en/planning/privacy/). This permission excludes completed courses, grades and your timetable.
+
+## Change or disconnect
+
+Review ChatGPT and Claude separately in [Settings → Apps](https://web.rufree.app/settings?section=apps). Changes apply on the next call. A listed tool may still lack permission. Ask the AI to run `get_connection_status` to check permissions and sync status.
+
+To disconnect, choose **Revoke access** for that app, then **Confirm revoke**. AI answers can be wrong. Check unverified dates against university notices and enrol in ACORN.
