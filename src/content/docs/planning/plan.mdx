@@ -4,6 +4,8 @@ description: 挑一个专业看进专业和毕业的要求，把课程放进学�
 ---
 
 import Shot from '@/components/Shot.astro';
+import confirmImg from '@/assets/planning-confirm-zh.png';
+import exceptionImg from '@/assets/planning-exception-zh.png';
 import programsImg from '@/assets/planning-programs-zh.png';
 import programImg from '@/assets/planning-program-zh.png';
 import planImg from '@/assets/planning-plan-zh.png';
@@ -42,11 +44,15 @@ import planImg from '@/assets/planning-plan-zh.png';
 
 核对两个 UTM 课号后点**学校已批准，保存**。如果已保存的 Degree Explorer 评估里有例外，先核对建议，再点**采用**。看不出哪门替代哪门时，点**补充**。例外只影响这份计划的试算，最低分要求仍需核对。
 
+<Shot id="planning-exception-01" src={exceptionImg} caption="登录后添加学校批准的例外：选类型，填两个课号，再保存" alt="登录后添加学校批准的例外：选类型，填两个课号，再保存" />
+
 ## 看规则还缺什么资料
 
 在**其他规则**里展开标有**缺资料**的条目，查看还缺什么，例如学校对转学分的认定。若你已向学校核实，且该条提供**确认没问题**，点它即可标为**本人已确认**。随时可以点**撤回确认**。
 
 例外和确认都由你填写，在 RUFREE 中仍属**未核实**。确认不会补足缺少的学分。
+
+<Shot id="planning-confirm-01" src={confirmImg} caption="其他规则：展开缺资料的条目，核实后点确认没问题" alt="其他规则：展开缺资料的条目，核实后点确认没问题" />
 
 ## 试另一种排法
 

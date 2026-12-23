@@ -4,6 +4,8 @@ description: Compare entry and graduation requirements, place courses in terms a
 ---
 
 import Shot from '@/components/Shot.astro';
+import confirmImg from '@/assets/planning-confirm-en.png';
+import exceptionImg from '@/assets/planning-exception-en.png';
 import programsImg from '@/assets/planning-programs-en.png';
 import programImg from '@/assets/planning-program-en.png';
 import planImg from '@/assets/planning-plan-en.png';
@@ -42,11 +44,15 @@ Sign in and select the plan you want to adjust in [My plan](https://course.rufre
 
 Check the two UTM codes and choose **Approved, save**. If a saved Degree Explorer assessment suggests an exception, check the match before choosing **Use it**. Choose **Fill in** if the substitution is unclear. The exception affects this plan only. Minimum marks still apply.
 
+<Shot id="planning-exception-01" src={exceptionImg} caption="Adding an exception the school approved: pick the kind, enter both codes, then save" alt="Adding an exception the school approved: pick the kind, enter both codes, then save" />
+
 ## Find out what a rule needs
 
 Under **Other rules**, expand a row marked **Needs info** to see what's missing, such as the university's transfer credit assessment. Once you've checked with the school, choose **Mark as confirmed** where available. The row shows **You confirmed**. Choose **Undo** to withdraw your confirmation.
 
 RUFREE treats exceptions and confirmations you enter as **unverified**. Confirming a rule won't make up a credit shortfall.
+
+<Shot id="planning-confirm-01" src={confirmImg} caption="Other rules: open an item marked Needs info and mark it confirmed once you have checked" alt="Other rules: open an item marked Needs info and mark it confirmed once you have checked" />
 
 ## Try a second schedule
 
