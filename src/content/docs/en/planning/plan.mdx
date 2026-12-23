@@ -3,25 +3,39 @@ title: Programs and My plan
 description: Compare entry and graduation requirements, place courses in terms and try a second plan.
 ---
 
-Open [Courses](https://web.rufree.app/utm/explore?lang=en) on the web and choose **Major**. Enter a name or subject code such as `Biology` or `CSC`. If your saved program opens, choose **Other programs**.
+import Shot from '@/components/Shot.astro';
+import programsImg from '@/assets/planning-programs-en.png';
+import programImg from '@/assets/planning-program-en.png';
+import planImg from '@/assets/planning-plan-en.png';
+
+Open [Courses](https://web.rufree.app/utm/explore?lang=en) on the web and choose **Major**. Each card is one subject, with **Specialist**, **Major** and **Minor** underneath. You can also search by name or subject code.
+
+<Shot id="planning-programs-01" src={programsImg} caption="Every program, grouped by subject" alt="Every program, grouped by subject" />
 
 ## Check which requirements apply
 
-1. Open a program and compare **To get in** with **To graduate**. Use the first to prepare for admission and the second to plan the courses you'll need to finish.
-2. Choose **Set as my major** to make it the target of the active plan. Follow **Read the calendar** to check course combinations and minimum marks.
-3. In the requirements list, tap a course's status button once to plan it, twice to mark it taken and a third time to clear it. When available, **Add required to plan** adds the missing required courses together. Pick your own options in groups that offer a choice.
+<Shot id="planning-program-01" src={programImg} caption="Program requirements: tap a course to plan it" alt="Program requirements: tap a course to plan it" />
 
-Once signed in, use **Add a program** under **My programs** to check several programs together. Check the **Calendar you joined under** for each program and the calendar edition for your degree rules.
+1. Open a program and compare **To graduate** with **To get in**.
+2. Choose **Set as my major** to make it the target of the active plan. Follow **Read the calendar** to check course combinations and minimum marks.
+3. Tap a course once to plan it, twice to mark it taken and a third time to clear it. When available, **Add required to plan** adds the missing required courses together. Pick your own options in groups that offer a choice.
+4. The page lists the groups you haven't placed. Written conditions and conditions that depend on you are not checked automatically.
+
+Signed in, use **Add a program** under **My programs** to check several programs together. Check the **Calendar you joined under** for each one and the calendar edition for your degree rules.
 
 ## Place courses in terms
 
-Open [My plan](https://web.rufree.app/utm/plan?lang=en). Select a course under **To place**, then choose **Put here** in the term you want. You can also use **＋** in a term to add a course directly.
+Open [My plan](https://web.rufree.app/utm/plan?lang=en). The progress card lists what you have taken, what you are taking, next term and later, and how far you are from 20 credits. Pick how many credits you take each fall or winter term to see roughly when you would finish.
 
-**Taken** counts passed UTM courses only and excludes transfer credits. Choose **Add a taken course** or [import from ACORN](/en/planning/import/). When checking credits, look at completed and planned credits separately.
+<Shot id="planning-plan-01" src={planImg} caption="My plan: credit progress and courses by term" alt="My plan: credit progress and courses by term" />
+
+Below it, select a course under **To place**, then choose **Put here** in the term you want. You can also use **＋** in a term.
+
+**Taken** counts passed UTM courses only and excludes transfer credits. Add courses by hand or [import from ACORN](/en/planning/import/). Having enough credits is not enough to graduate: program and distribution requirements are separate.
 
 ## Try a second schedule
 
-When you're signed in, the plan marked **Default** updates from your timetable and imported records. Choose **New plan** beside the plan names, then **Copy the default** or **Blank**. Name it and choose **Save**. The new plan gets no automatic imports. Try moving a course a term later in the copy.
+Signed in, the plan marked **Default** updates from your timetable and imported records. Choose **New plan** beside the plan names, then **Copy the default** or **Blank**. Name it and choose **Save**. The new plan gets no automatic imports.
 
 This web planner covers UTM only. Requirements and progress based on the public calendar and your records are **unverified**. Confirm admission and graduation eligibility with the university. Your edits stay in the planner. Apply to programs separately. Enrol in ACORN.
 
