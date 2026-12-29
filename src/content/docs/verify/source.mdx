@@ -11,25 +11,27 @@ import { Aside } from '@astrojs/starlight/components';
 
 | 目录 | 内容 |
 | --- | --- |
-| `extension/` | 完整的浏览器插件，和商店里发布的一致 |
-| `android/school-connect/` | Android 应用中的学校连接部分，用来阅读；它依赖应用的其他部分，不能单独构建 |
+| `extension/` | 完整的浏览器插件源码；商店里和网站下载的安装包可能略有不同，请用校验值核对 |
+| `android/school-connect/` | Android 应用中读取学校页面的部分，用来阅读；应用界面和其他源码不公开，不能单独构建 |
+| `android/local-grades/`、`android/grade-reveal/` | Android 上读取课程总评和成绩盲盒的脚本，另外选择才会运行 |
 | `server/` | 接收插件上传的服务器代码，同样用来阅读；服务器密钥和成员令牌的签发有意不放在这里 |
 | `SHA256SUMS` | 每个文件的校验值，用来[对照已安装的插件](/verify/) |
 
 ## 版本
 
-每个发布版本都有一个 tag，仓库里的 `VERSION.json` 写明它对应的插件和 Android 版本。
+更新记录见仓库里的 [CHANGELOG.md](https://github.com/Dos7t3r/RUFREE-Connector/blob/main/CHANGELOG.md)。仓库里的 `VERSION.json` 写明它对应的插件和 Android 版本，公开过的版本有对应的 tag。
 
 | 版本 | 状态 | 说明 |
 | --- | --- | --- |
-| Android 1.7.5（tag `android-v1.7.5`） | 现行版本 | 带「活动记录」页和断开清除页；读取范围不变 |
-| Android 1.7.4（tag `android-v1.7.4`） | 旧版本 | 没有「活动记录」页；读取范围与现行版本相同 |
+| Android 1.9.5（tag `android-v1.9.5`） | 现行版本 | 普通同步的读取范围不变；从 1.9.3 起可以另外勾选专业、修读记录、总评和学位进度，另有成绩盲盒 |
+| Android 1.7.5（tag `android-v1.7.5`） | 旧版本 | 带「活动记录」页和断开清除页；只有普通同步 |
+| Android 1.7.4（tag `android-v1.7.4`） | 旧版本 | 没有「活动记录」页；只有普通同步 |
 | 插件 1.1.0 | 现行版本 | 商店里的版本还没有「活动记录」页，下一个插件版本会带上；仓库里的插件源码已经包含它。读取范围见 `extension/collect.js` |
 
 如果你装的是旧版本，请在仓库里找到那个版本的 tag，看它当时的代码；旧版本在这张表里会标注为“旧版本”。
 
-<Aside type="note" title="更新不会扩大读取范围">
-以后的更新只会改进其他功能。如果这项功能将来必须读取新的内容，我们会先更新[隐私政策](https://rufree.app/zh/privacy)和公开代码，并在使用前重新征求你的同意。
+<Aside type="note" title="普通同步不会悄悄扩大读取范围">
+如果普通同步将来必须读取新的内容，我们会先更新[隐私政策](https://rufree.app/zh/privacy)和公开代码，并在使用前重新征求你的同意。
 </Aside>
 
 ## 许可与引用

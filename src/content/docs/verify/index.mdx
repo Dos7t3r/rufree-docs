@@ -8,7 +8,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 登录学校账号是很高的权限，所以我们不想只让你相信，而是让你**自己检查**。这一页教你三种办法，从最简单的开始。
 
 <Aside type="note" title="范围">
-这一页和仓库里的承诺只针对“连接学校”这一项功能：浏览器插件，以及 Android 应用里的同名功能。RUFREE 其他功能的数据处理见[隐私政策](https://rufree.app/zh/privacy)。
+“它承诺什么”只针对普通的学校同步：浏览器插件，以及 Android 应用里的同名功能。Android 上另外勾选才会读的学业资料见下面的“另外勾选才会读的内容”。RUFREE 其他功能的数据处理见[隐私政策](https://rufree.app/zh/privacy)。
 </Aside>
 
 ## 它承诺什么
@@ -17,14 +17,27 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 - 不读成绩、缴费、私信和你交的作业。
 - 学校密码只输入在学校自己的页面，RUFREE 不读取、不保存、不上传，也不上传你在学校网站上的 cookie。
 - 你确认第一次导入之前，什么都不会上传。
-- 更新只改别的功能，不扩大读取范围。如果将来必须扩大，会先改隐私政策和公开代码，并重新征求你的同意。
+- 普通同步的读取范围不会悄悄扩大。如果将来必须扩大，会先更新隐私政策和公开代码，并重新征求你的同意。
 
-读取的全部路径就在一个文件里：[`extension/collect.js`](https://github.com/Dos7t3r/RUFREE-Connector/blob/main/extension/collect.js)，不到一百行。
+普通同步读取的全部路径就在一个文件里：[`extension/collect.js`](https://github.com/Dos7t3r/RUFREE-Connector/blob/main/extension/collect.js)，不到一百行。
+
+## 另外勾选才会读的内容
+
+Android 1.9.3 起，你可以在同步前另外勾选下面几项。每次都要重新选，自动更新不会读它们。
+
+| 你勾选的内容 | 从哪里读 |
+| --- | --- |
+| 专业与证书 | ACORN。同时读一个未经核实的专业进度估算，只用来预览，不存到账号 |
+| 修读记录 | ACORN：课号、学期和修读状态，可能透露是否通过 |
+| 课程总评 | ACORN：分数和等级，另外同意后才会上传 |
+| 学位进度 | Degree Explorer：毕业要求、完成情况和例外标记 |
+
+成绩盲盒是单独的功能，也要你自己打开并同意才会读成绩。读取的地址见[公开仓库的说明](https://github.com/Dos7t3r/RUFREE-Connector#readme)，怎么保存见[隐私政策](https://rufree.app/zh/privacy)。
 
 ## 办法一：看活动记录（最简单）
 
 <Aside type="note" title="支持的版本">
-Android 1.7.5 已提供活动记录。使用插件 1.1.0 或 Android 1.7.4 时，请查看[版本说明](/verify/source/)和下方对应平台的验证方法。
+Android 1.7.5 及以后提供活动记录，记的是普通同步；另外勾选的学业资料读取目前不会完整列在里面。使用插件 1.1.0 时，请查看[版本说明](/verify/source/)和下方对应平台的验证方法。
 </Aside>
 
 <Steps>
