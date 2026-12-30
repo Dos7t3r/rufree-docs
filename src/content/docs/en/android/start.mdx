@@ -10,8 +10,9 @@ import schedule_day_en from '@/assets/android/en/schedule-day.webp';
 import messages_en from '@/assets/android/en/messages.webp';
 import people_en from '@/assets/android/en/people.webp';
 import me_en from '@/assets/android/en/me.webp';
+import notifications_en from '@/assets/android/en/notifications.webp';
 
-<AppVersion platform="android" version="1.7.4" lang="en" />
+<AppVersion platform="android" version="1.9.5" lang="en" />
 
 ## Install and update
 
@@ -29,11 +30,15 @@ To update, go to **Me › Settings › About › Version updates and changelog**
   { src: me_en, caption: "Me", alt: "Me: profile card and entry points" },
 ]} />
 
-- **Today**: the top card says what class you are in and what is next, and turns into a bedtime note at night. "Everyone's day" shows how many friends are in class and how many are free; tap it for details. Below are shortcuts to Exams, Tasks and Study rooms.
+- **Today**: the top card says what class you are in and what is next, and turns into a bedtime note at night. When an exam is close it also suggests adding study time. "Everyone's day" shows how many friends are in class and how many are free; tap it for details. Below are shortcuts to Exams, Tasks and Study rooms.
 - **Calendar**: the day's classes and events, with friends' classes layered on top. See [Schedule and events](/en/android/schedule/).
-- **Messages**: two parts, "Chats" and "Notifications". Chats can be searched and filtered by unread or groups.
+- **Messages**: two parts, "Chats" and "Notifications". Chats can be searched and filtered by unread, direct or groups; notifications are sorted into friends, schedule, alerts and announcements.
 - **People**: "Friends", "Requests" and "Discover". Friends can be searched by name, note or major.
-- **Me**: your profile card, QR code and the entry points to everything else; the gear at the top right is Settings. Below are Schedules, Exams, Tasks and Key dates, then groups for Study, People, Personal and sync, and Apps and connections. At the very bottom you can switch account or sign out.
+- **Me**: your profile card, QR code and the entry points to everything else; scan and Settings are at the top right. Below are Study (Courses, Materials, Academics, Exams & deadlines, Tasks, Key dates), "Ask the assistant" and "With classmates" (Time together, Study rooms and more), followed by Schedules, Widgets and the rest. Sign out is at the very bottom; long-press the Me tab to switch accounts.
+
+<PhoneShots items={[
+  { src: notifications_en, caption: "Messages › Notifications", alt: "Notifications sorted into friends, schedule, alerts and announcements" },
+]} />
 
 <Aside>
 Features without a screenshot here, such as study rooms, badges and stickers, all have entries under Me. Study rooms are covered in [Study rooms](/en/study/rooms/).

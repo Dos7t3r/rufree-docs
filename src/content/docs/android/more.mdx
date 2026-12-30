@@ -10,10 +10,30 @@ import tasks_zh from '@/assets/android/zh/tasks.webp';
 import meetups_zh from '@/assets/android/zh/meetups.webp';
 import widgets_zh from '@/assets/android/zh/widgets.webp';
 import settings_zh from '@/assets/android/zh/settings.webp';
+import assistant_zh from '@/assets/android/zh/assistant.webp';
+import assistant_chat_zh from '@/assets/android/zh/assistant-chat.webp';
+import school_calendar_zh from '@/assets/android/zh/school-calendar.webp';
 
-<AppVersion platform="android" version="1.7.4" lang="zh" />
+<AppVersion platform="android" version="1.9.5" lang="zh" />
 
 以下入口大多在 **我的** 标签页里。
+
+## 站内助手
+
+<PhoneShots items={[
+  { src: assistant_zh, caption: "问助手", alt: "助手首页：临近的考试、作业和常用问题" },
+  { src: assistant_chat_zh, caption: "对话", alt: "和助手的对话：接下来两周的安排和谁有空" },
+]} />
+
+在 **我的 › 问助手** 里直接提问，首页会列出临近的考试和作业。能问什么、它会读到什么，见[站内助手](/assistant/chat/)。
+
+## 校历
+
+<PhoneShots items={[
+  { src: school_calendar_zh, caption: "校历", alt: "校历：月历和按月列出的学校日期" },
+]} />
+
+**我的 › 校历** 按月列出学校公布的日期，可以按考试、假期、教务等筛选。标着「未核实」的日期请以学校原文为准。
 
 ## 考试与截止
 
@@ -30,10 +50,10 @@ import settings_zh from '@/assets/android/zh/settings.webp';
 ## 任务
 
 <PhoneShots items={[
-  { src: tasks_zh, caption: "任务", alt: "任务列表：今天和未来七天" },
+  { src: tasks_zh, caption: "任务", alt: "任务页：周历和按时间线排列的任务" },
 ]} />
 
-按「全部 / 今天 / 标记 / 已完成」查看，也可以按课程筛选。右上角的「+」添加任务。
+顶部是一周日历，点日期看当天的任务；下面可以切换「时间线 / 按课程」。右上角搜索，底部快速添加任务。
 
 ## 约时间
 
@@ -46,10 +66,10 @@ import settings_zh from '@/assets/android/zh/settings.webp';
 ## 桌面小组件
 
 <PhoneShots items={[
-  { src: widgets_zh, caption: "小组件预览", alt: "小组件预览：下一站、一小时、日轨" },
+  { src: widgets_zh, caption: "小组件画廊", alt: "小组件画廊：按名称列出的各款小组件" },
 ]} />
 
-**我的 › 小组件** 可以预览各款小组件，点「添加到桌面」放到手机桌面。
+**我的 › 小组件** 列出各款小组件。点开一款预览样式和尺寸，再点「添加到桌面」。
 
 ## 设置
 
@@ -61,7 +81,9 @@ import settings_zh from '@/assets/android/zh/settings.webp';
 
 - **推送通知**：上课、考试和好友提醒需要它，没开时这里显示「未开启」。
 - **这台手机提醒哪些**、**课前通知**：决定哪些提醒会响。
+- **上课自动静音**：上课时自动开勿扰，下课恢复。
 - **主题与壁纸、深色模式、语言**：外观和中英文切换。
+- **节日外观**：默认跟随线上安排，也可以按本机日期自动切换或关闭。
 - **启动页、课表样式**：打开 App 先看哪一页，课表默认用哪种看法。
 - **考试、作业显示小问号**：日期没经过核实的考试和作业，不在日历格子上显示，点开详情仍会写明「未核实」。改期提醒不受影响。
 - 往下还有登录方式、授权应用、存储与缓存、AI 助手记忆，以及关于里的版本更新。

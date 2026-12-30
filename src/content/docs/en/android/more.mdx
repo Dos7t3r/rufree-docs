@@ -10,10 +10,30 @@ import tasks_en from '@/assets/android/en/tasks.webp';
 import meetups_en from '@/assets/android/en/meetups.webp';
 import widgets_en from '@/assets/android/en/widgets.webp';
 import settings_en from '@/assets/android/en/settings.webp';
+import assistant_en from '@/assets/android/en/assistant.webp';
+import assistant_chat_en from '@/assets/android/en/assistant-chat.webp';
+import school_calendar_en from '@/assets/android/en/school-calendar.webp';
 
-<AppVersion platform="android" version="1.7.4" lang="en" />
+<AppVersion platform="android" version="1.9.5" lang="en" />
 
 Most of these are under the **Me** tab.
+
+## Assistant
+
+<PhoneShots items={[
+  { src: assistant_en, caption: "Ask the assistant", alt: "Assistant home: upcoming exam, assignment and suggested questions" },
+  { src: assistant_chat_en, caption: "Chat", alt: "A chat with the assistant about the next two weeks and who is free" },
+]} />
+
+Ask under **Me › Ask the assistant**; its first screen lists your upcoming exams and assignments. What it can answer and what it reads are in [Assistant](/en/assistant/chat/).
+
+## Key dates
+
+<PhoneShots items={[
+  { src: school_calendar_en, caption: "Key dates", alt: "Key dates: month view and the school's dates by month" },
+]} />
+
+**Me › Key dates** lists the dates your school has published, month by month, and can be filtered by exams, breaks, academic and more. For dates marked "Unverified", go by the school's own page.
 
 ## Exams and deadlines
 
@@ -30,10 +50,10 @@ The top card counts down to your next exam; below, exams and assignment deadline
 ## Tasks
 
 <PhoneShots items={[
-  { src: tasks_en, caption: "Tasks", alt: "Task list: today and the next seven days" },
+  { src: tasks_en, caption: "Tasks", alt: "Tasks: week calendar and a timeline of tasks" },
 ]} />
 
-View by "All / Today / Flagged / Done", or filter by course. "+" at the top right adds a task.
+A week calendar sits at the top; tap a date for that day. Below, switch between "Timeline" and "Courses". Search is at the top right and quick add at the bottom.
 
 ## Time together
 
@@ -46,10 +66,10 @@ Pick friends, what you will do (meal, study, coffee, sport or other), when, and 
 ## Home-screen widgets
 
 <PhoneShots items={[
-  { src: widgets_en, caption: "Widget preview", alt: "Widget preview: Next event, Next hour, Day arc" },
+  { src: widgets_en, caption: "Widget gallery", alt: "Widget gallery listing each widget by name" },
 ]} />
 
-**Me › Widgets** previews each widget; tap "Add to home screen" to put it on your phone.
+**Me › Widgets** lists the widgets. Open one to preview its looks and sizes, then tap "Add to home screen".
 
 ## Settings
 
@@ -61,7 +81,9 @@ The gear at the top right of **Me**:
 
 - **Push notifications**: class, exam and friend reminders need it; it reads "Off" until you turn it on.
 - **What this phone alerts for**, **Next-class notification**: choose which reminders sound.
+- **Auto-quiet in class**: turns on Do Not Disturb during class and off afterwards.
 - **Theme & wallpaper, Appearance, Language**: the look, and switching between Chinese and English.
+- **Festival themes**: follows the online schedule by default; can switch by the phone's date or be turned off.
 - **Open to, Calendar style**: which page the app opens on, and which calendar view it uses by default.
 - **Question mark on exams / coursework**: exams and assignments whose dates are not verified are not drawn in calendar cells; details still say "unverified". Rescheduling alerts are not affected.
 - Further down: sign-in methods, authorized apps, storage and cache, AI assistant memory, and Version updates under About.

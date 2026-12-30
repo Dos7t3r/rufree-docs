@@ -10,8 +10,9 @@ import schedule_day_zh from '@/assets/android/zh/schedule-day.webp';
 import messages_zh from '@/assets/android/zh/messages.webp';
 import people_zh from '@/assets/android/zh/people.webp';
 import me_zh from '@/assets/android/zh/me.webp';
+import notifications_zh from '@/assets/android/zh/notifications.webp';
 
-<AppVersion platform="android" version="1.7.4" lang="zh" />
+<AppVersion platform="android" version="1.9.5" lang="zh" />
 
 ## 安装和更新
 
@@ -29,11 +30,15 @@ import me_zh from '@/assets/android/zh/me.webp';
   { src: me_zh, caption: "我的", alt: "我的页：资料卡和各功能入口" },
 ]} />
 
-- **今天**：最上面的卡片告诉你现在在上什么课、下一节是什么，晚上会变成睡觉提示。下面的「大家的今天」显示有几位好友在上课、几位有空，点进去看详情。再往下是考试与截止、任务、自习室的快捷入口。
+- **今天**：最上面的卡片告诉你现在在上什么课、下一节是什么，晚上会变成睡觉提示，考试临近时还会建议排一段复习时间。下面的「大家的今天」显示有几位好友在上课、几位有空，点进去看详情。再往下是考试与截止、任务、自习室的快捷入口。
 - **课表**：当天的课和日程，好友的课可以叠在上面。详见[课表与日程](/android/schedule/)。
-- **消息**：「聊天」和「通知」两个分页。聊天可以搜索，也可以按未读、群组筛选。
+- **消息**：「聊天」和「通知」两个分页。聊天可以搜索，也可以按未读、私聊、群组筛选；通知可以按好友、课表、提醒、公告分类看。
 - **同学**：「好友」「申请」「发现」三个分页，好友可以按名字、备注或专业搜索。
-- **我的**：资料卡、二维码和各功能入口；右上角的齿轮是设置。往下依次是课表版本、考试与截止、任务、校历，然后是学习、同学、个性与同步、合作与连接几组。最底部可以切换账号或退出登录。
+- **我的**：资料卡、二维码和各功能入口；右上角是扫码和设置。往下是「学习」（课程、课程资料、学业、考试与截止、任务、校历）、「问助手」和「和同学一起」（约时间、自习室等），再往下是课表版本、小组件等。最底部可以退出登录；长按底栏的「我的」可以切换账号。
+
+<PhoneShots items={[
+  { src: notifications_zh, caption: "消息 › 通知", alt: "通知页：按好友、课表、提醒、公告分类的通知" },
+]} />
 
 <Aside>
 没截图的功能，比如自习室、勋章、贴纸，在「我的」里都能找到入口。自习室的用法见[自习室](/study/rooms/)。
