@@ -5,14 +5,30 @@ description: 打开 RUFREE 先看到什么、任务清单怎么用，以及学�
 
 import Shot from '@/components/Shot.astro';
 import datesImg from '@/assets/start-dates-01.png';
+import todayImg from '@/assets/today-01.png';
+import tasksImg from '@/assets/tasks-01.png';
 
 ## 今天
 
 **今天**页汇总当下要看的内容：现在和下一节课、哪些好友有空或在上课、下一段共同时间，以及临近的考试和截止事项。
 
+<Shot
+  id="today-01"
+  src={todayImg}
+  caption="今天页里的日程和待办部分"
+  alt="今天页：当前的校历状态、明天的课，以及需要处理的事项"
+/>
+
 ## 任务
 
 个人待办、日历里的截止事项和课程作业集中在[任务](https://web.rufree.app/tasks)里，可以按时间或课程查看，加子任务和旗标。**个人待办默认不提醒**；需要时给单个任务打开截止提醒。
+
+<Shot
+  id="tasks-01"
+  src={tasksImg}
+  caption="任务页"
+  alt="任务页：按今天、计划、全部和旗标分类，右侧可以直接新建待办"
+/>
 
 ## 学校重要日期
 

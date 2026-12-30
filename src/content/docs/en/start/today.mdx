@@ -5,14 +5,30 @@ description: What you see first in RUFREE, how the task list works, and where sc
 
 import Shot from '@/components/Shot.astro';
 import datesImg from '@/assets/en/start-dates-01.png';
+import todayImg from '@/assets/en/today-01.png';
+import tasksImg from '@/assets/en/tasks-01.png';
 
 ## Today
 
 **Today** gathers what matters now: your current and next class, which friends are free or in class, the next time you are free together, and upcoming exams and due dates.
 
+<Shot
+  id="today-01"
+  src={todayImg}
+  caption="The schedule and to-do column of Today"
+  alt="Today page showing the academic calendar status, tomorrow’s classes and items that need you"
+/>
+
 ## Tasks
 
 Personal to-dos, calendar deadlines and coursework sit together in [Tasks](https://web.rufree.app/tasks). Sort by time or course, and add subtasks and flags. **Personal to-dos send no reminders by default**; turn on a deadline reminder for the tasks that need one.
+
+<Shot
+  id="tasks-01"
+  src={tasksImg}
+  caption="Tasks"
+  alt="Tasks page with Today, Scheduled, All and Flagged lists and a field to add a to-do"
+/>
 
 ## School dates
 
