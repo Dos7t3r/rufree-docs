@@ -8,7 +8,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 Signing in to your school account is a high level of trust, so we would rather you **check** than just believe us. This page shows three ways, simplest first.
 
 <Aside type="note" title="Scope">
-"What it promises" covers only ordinary school sync: the browser extension and the feature of the same name in the Android app. What Android reads only when you select it is under "Read only if you select it" below. How RUFREE handles data in its other features is in the [privacy policy](https://rufree.app/privacy).
+"What it promises" covers only ordinary school sync: the browser extension and the feature of the same name in the Android app. What Android and extension 1.2.0 read only when you select it is under "Read only if you select it" below. How RUFREE handles data in its other features is in the [privacy policy](https://rufree.app/privacy).
 </Aside>
 
 ## What it promises
@@ -23,7 +23,7 @@ Every path ordinary sync reads is in one file, [`extension/collect.js`](https://
 
 ## Read only if you select it
 
-From Android 1.9.3 you can also select the items below before a sync. You choose again each time, and automatic updates never read them.
+From Android 1.9.3 and browser extension 1.2.0 you can also select the items below. Nothing is ticked by default, you choose again each time, and automatic updates never read them. The extension has a separate page for this; nothing is saved to your account until you press Save on the RUFREE website. Ticking degree progress makes the extension ask for a separate browser permission for Degree Explorer.
 
 | What you select | Where it is read |
 | --- | --- |
@@ -32,12 +32,12 @@ From Android 1.9.3 you can also select the items below before a sync. You choose
 | Final results | ACORN: marks and letter grades, uploaded only with separate consent |
 | Degree progress | Degree Explorer: requirements, progress and exception flags |
 
-The grade blind box is a separate feature and reads grades only after you open it and agree. The addresses are in the [public repository's README](https://github.com/Dos7t3r/RUFREE-Connector#readme); how the data is kept is in the [privacy policy](https://rufree.app/privacy).
+The grade blind box is a separate feature and reads grades only after you open it and agree. The addresses are in the [public repository's README](https://github.com/Dos7t3r/RUFREE-Connector#readme); how the data is kept is in the [privacy policy](https://rufree.app/privacy). The blind box and the program progress estimate are Android only.
 
 ## Way 1: read the Activity page (simplest)
 
 <Aside type="note" title="Supported versions">
-Android 1.7.5 and later have the Activity page. It records ordinary sync; the separately selected study readings are not fully listed there yet. For extension 1.1.0, see the [version notes](/en/verify/source/) and the checks for your platform below.
+Android 1.7.5 and later have the Activity page. It records ordinary sync; the separately selected study readings are not fully listed there yet. For an older store build of the extension, see the [version notes](/en/verify/source/) and the checks for your platform below.
 </Aside>
 
 <Steps>
@@ -83,7 +83,7 @@ Your browser's developer tools show every request it makes, without relying on o
 <Steps>
 
 1. Open `edge://extensions`, click "Service worker" (inspect views) on the RUFREE Connector card and switch to **Network**. Uploads to RUFREE appear here; they should only go to `web.rufree.app/api/connector/...`.
-2. Open an ACORN or Quercus page, press F12 and switch to Network. Press "Sync now" in the extension; the requests to the school appear here. All should be GET, with paths found in `collect.js`.
+2. Open an ACORN or Quercus page, press F12 and switch to Network. Press "Sync now" in the extension; the requests to the school appear here. All should be GET, with paths found in `collect.js`. For the study records page, the addresses are listed in the [public repository's README](https://github.com/Dos7t3r/RUFREE-Connector#readme).
 3. Also look at the headers: your password is not in them, and the uploads carry no school cookie.
 
 </Steps>

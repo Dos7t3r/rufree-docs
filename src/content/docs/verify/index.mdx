@@ -8,7 +8,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 登录学校账号是很高的权限，所以我们不想只让你相信，而是让你**自己检查**。这一页教你三种办法，从最简单的开始。
 
 <Aside type="note" title="范围">
-“它承诺什么”只针对普通的学校同步：浏览器插件，以及 Android 应用里的同名功能。Android 上另外勾选才会读的学业资料见下面的“另外勾选才会读的内容”。RUFREE 其他功能的数据处理见[隐私政策](https://rufree.app/zh/privacy)。
+“它承诺什么”只针对普通的学校同步：浏览器插件，以及 Android 应用里的同名功能。Android 和插件 1.2.0 上另外勾选才会读的学业资料见下面的“另外勾选才会读的内容”。RUFREE 其他功能的数据处理见[隐私政策](https://rufree.app/zh/privacy)。
 </Aside>
 
 ## 它承诺什么
@@ -23,7 +23,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 ## 另外勾选才会读的内容
 
-Android 1.9.3 起，你可以在同步前另外勾选下面几项。每次都要重新选，自动更新不会读它们。
+Android 1.9.3 起和浏览器插件 1.2.0 起，你可以另外勾选下面几项。默认一项都不勾，每次读取都要重新选，自动更新不会读它们。插件里是单独的一页；读到的内容在 RUFREE 网页上按保存之后才存进账号。勾选学位进度时，插件会另外请求 Degree Explorer 的浏览器权限。
 
 | 你勾选的内容 | 从哪里读 |
 | --- | --- |
@@ -32,12 +32,12 @@ Android 1.9.3 起，你可以在同步前另外勾选下面几项。每次都要
 | 课程总评 | ACORN：分数和等级，另外同意后才会上传 |
 | 学位进度 | Degree Explorer：毕业要求、完成情况和例外标记 |
 
-成绩盲盒是单独的功能，也要你自己打开并同意才会读成绩。读取的地址见[公开仓库的说明](https://github.com/Dos7t3r/RUFREE-Connector#readme)，怎么保存见[隐私政策](https://rufree.app/zh/privacy)。
+成绩盲盒是单独的功能（只在 Android 上），也要你自己打开并同意才会读成绩。专业进度估算也只在 Android 上读。读取的地址见[公开仓库的说明](https://github.com/Dos7t3r/RUFREE-Connector#readme)，怎么保存见[隐私政策](https://rufree.app/zh/privacy)。
 
 ## 办法一：看活动记录（最简单）
 
 <Aside type="note" title="支持的版本">
-Android 1.7.5 及以后提供活动记录，记的是普通同步；另外勾选的学业资料读取目前不会完整列在里面。使用插件 1.1.0 时，请查看[版本说明](/verify/source/)和下方对应平台的验证方法。
+Android 1.7.5 及以后提供活动记录，记的是普通同步；另外勾选的学业资料读取目前不会完整列在里面。使用商店里的旧版插件时，请查看[版本说明](/verify/source/)和下方对应平台的验证方法。
 </Aside>
 
 <Steps>
@@ -83,7 +83,7 @@ Android 1.7.5 及以后提供活动记录，记的是普通同步；另外勾选
 <Steps>
 
 1. 打开 `edge://extensions`，在 RUFREE Connector 一栏点「Service Worker」（检查视图），切到 **Network（网络）**。这里能看到向 RUFREE 的上传，应该只有 `web.rufree.app/api/connector/...`。
-2. 打开 ACORN 或 Quercus 的页面，按 F12，切到 Network。点插件的「现在同步」，这里能看到读取学校的请求，应该全是 GET，路径都在 `collect.js` 里。
+2. 打开 ACORN 或 Quercus 的页面，按 F12，切到 Network。点插件的「现在同步」，这里能看到读取学校的请求，应该全是 GET，路径都在 `collect.js` 里。用学业资料读取页时，地址以[公开仓库的说明](https://github.com/Dos7t3r/RUFREE-Connector#readme)为准。
 3. 同时留意：请求头里没有你的密码，上传的请求也不带学校的 cookie。
 
 </Steps>
