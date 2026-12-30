@@ -1,5 +1,13 @@
 # 更新日志 / Changelog
 
+## 2026-12-29（新页面与截图）
+
+- 新增「站内助手」「今天、任务与重要日期」「图书馆空位」「学期回顾与勋章」四页，中英文都有。
+- 成绩计算器和 UTM 重要日期补上中英文截图。
+
+- New pages: "Assistant", "Today, tasks and important dates", "Library spaces" and "Semester recap and badges", in both languages.
+- Added Chinese and English screenshots for the grade calculator and UTM important dates.
+
 ## 2026-12-29（插件与聊天）
 
 - 学校连接几页补上浏览器插件 1.2.0 的学业资料读取，插件版本表更新为 1.2.0。

@@ -58,6 +58,7 @@ export default defineConfig({
             { slug: "start/accounts", label: "账号与登录", translations: { en: "Accounts and sign-in" } },
             { slug: "start/clients", label: "各平台客户端", translations: { en: "Apps and clients" } },
             { slug: "start/notifications", label: "通知", translations: { en: "Notifications" } },
+            { slug: "start/today", label: "今天、任务与重要日期", translations: { en: "Today, tasks and dates" } },
           ],
         },
         {
@@ -105,6 +106,7 @@ export default defineConfig({
             { slug: "assistant/review", label: "审核草稿", translations: { en: "Reviewing drafts" } },
             { slug: "assistant/connections", label: "连接 ChatGPT 或 Claude", translations: { en: "Connect ChatGPT or Claude" } },
             { slug: "assistant/materials", label: "课程资料库", translations: { en: "Course materials" } },
+            { slug: "assistant/chat", label: "站内助手", translations: { en: "Assistant" } },
           ],
         },
         {
@@ -113,6 +115,7 @@ export default defineConfig({
           items: [
             { slug: "courses/course-page", label: "课程主页与考试日历", translations: { en: "Course pages and exam calendar" } },
             { slug: "study/rooms", label: "自习室", translations: { en: "Study rooms" } },
+            { slug: "study/library", label: "图书馆空位", translations: { en: "Library spaces" } },
           ],
         },
         {
@@ -124,6 +127,7 @@ export default defineConfig({
             { slug: "social/calendar-links", label: "日历订阅链接", translations: { en: "Calendar subscription links" } },
             { slug: "social/messages", label: "聊天", translations: { en: "Messages" } },
             { slug: "social/meetups", label: "约人", translations: { en: "Meetups" } },
+            { slug: "social/recap", label: "学期回顾与勋章", translations: { en: "Recap and badges" } },
           ],
         },
         {
