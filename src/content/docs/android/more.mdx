@@ -4,6 +4,8 @@ description: Android 版的考试与截止、任务、约时间、桌面小组�
 ---
 
 import PhoneShots from '@/components/PhoneShots.astro';
+import Shot from '@/components/Shot.astro';
+import widget_styles_zh from '@/assets/android/zh/widget-styles.webp';
 import AppVersion from '@/components/AppVersion.astro';
 import exams_zh from '@/assets/android/zh/exams.webp';
 import tasks_zh from '@/assets/android/zh/tasks.webp';
@@ -70,6 +72,15 @@ import school_calendar_zh from '@/assets/android/zh/school-calendar.webp';
 ]} />
 
 **我的 › 小组件** 列出各款小组件。点开一款预览样式和尺寸，再点「添加到桌面」。
+
+<Shot
+  id="android-widget-styles"
+  src={widget_styles_zh}
+  caption="部分小组件的 2×2 样式（演示数据）"
+  alt="下一站、一小时、窗景、月色、倒数、学期、谁有空、年轮和小票的 2×2 样式"
+/>
+
+另外还有日轨、时间轴和日历三款较大尺寸的小组件，可以在 App 里预览。
 
 ## 设置
 
